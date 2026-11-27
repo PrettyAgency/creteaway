@@ -58,7 +58,7 @@ The content docs in `docs/02-website-content/` describe the homepage as it was o
 - **Applicator pump:** price, specs and photo.
 - **Missing photos:** 5 L and 200 L packs. The 200 L uses the IBC image as a stand-in.
 - **Product data:** dilution ratios and dispatch times.
-- **Trade accounts:** terms and minimum order.
+- **Trade accounts:** minimum order (account terms confirmed as 30 days).
 - **Paperwork and permissions:** Environmental Control Systems' registered name and ABN, and written permission to display the customer logos.
 
 Full list: `docs/06-gaps-and-open-items.md`.
