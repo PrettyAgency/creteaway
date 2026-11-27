@@ -1,0 +1,46 @@
+{%- doc -%}
+  Foam Applicator Pump card for the Shop page. Shows the real product when one is chosen,
+  otherwise the design placeholder.
+
+  @param {product} [product] - The applicator pump product
+{%- enddoc -%}
+{%- assign variant = product.selected_or_first_available_variant -%}
+<div class="card" style="background: #fff; display: flex; flex-direction: column">
+  {%- if product.featured_image != blank -%}
+    <div style="height: 240px; background: #fff; border-bottom: 1px solid #E7E4DD; display: flex; align-items: center; justify-content: center; overflow: hidden">
+      <img loading="lazy" src="{{ product.featured_image | image_url: width: 600 }}" alt="{{ product.featured_image.alt | default: product.title | escape }}" width="600" height="600" style="width: 100%; height: 100%; object-fit: contain">
+    </div>
+  {%- else -%}
+    <div style="height: 240px; background: #fff; border-bottom: 1px solid #E7E4DD; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; color: #5B6B7A">
+      <svg aria-hidden="true" width="84" height="120" viewBox="0 0 84 120" fill="none" stroke="#15171A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="38" width="40" height="76" rx="6"/><path d="M30 38V26h16v12"/><path d="M38 26V10"/><path d="M28 10h20"/><path d="M58 52h8l12-14"/><path d="M78 38l4 4"/><rect x="18" y="70" width="40" height="18" fill="#B3202C" stroke="none"/></svg>
+      <span style="font-size: 13px">Applicator pump - photo to come</span>
+    </div>
+  {%- endif -%}
+  <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+    <h3 class="dsp" style="font-size: 25px; white-space: nowrap">
+      {%- if product != blank -%}<a href="{{ product.url }}" style="color: inherit; text-decoration: none">{{ product.title }}</a>{%- else -%}Foam Applicator Pump{%- endif -%}
+    </h3>
+    <p style="margin: 0; font-size: 15px; color: #3A4048">Pump-up foam sprayer for applying Crete-Away+ to chutes, drums, frames and tools.</p>
+    <p class="dsp" style="font-size: 28px; margin: 8px 0 14px">
+      {%- if variant != blank -%}{{ variant.price | money_without_trailing_zeros }}{%- else -%}[PRICE]{%- endif %}
+      <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 13px; text-transform: none; color: #3A4048">inc. GST</span>
+    </p>
+    {%- if variant != blank -%}
+      {%- form 'product', product, data-ca-atc: '', style: 'margin-top: auto' -%}
+        <input type="hidden" name="id" value="{{ variant.id }}">
+        <div style="display: flex; gap: 10px">
+          <div class="ca-qty" role="group" aria-label="Quantity, applicator pump" style="display: flex; align-items: center; border: 1px solid #C9C5BB">
+            <button type="button" data-ca-qty-step="-1" aria-label="Decrease quantity" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">−</button>
+            <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+            <button type="button" data-ca-qty-step="1" aria-label="Increase quantity" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">+</button>
+          </div>
+          <button type="submit" class="btn" style="flex: 1; padding: 0 12px"{% unless variant.available %} disabled{% endunless %}>{% if variant.available %}Add to Cart{% else %}Sold Out{% endif %}</button>
+        </div>
+      {%- endform -%}
+      <p class="ca-cart-msg" data-ca-cart-msg role="status"></p>
+    {%- else -%}
+      <button type="button" class="btn" style="margin-top: auto" disabled>Add to Cart</button>
+    {%- endif -%}
+    <span style="font-size: 14px; margin-top: 8px; color: #3A4048">Ships Australia-wide</span>
+  </div>
+</div>

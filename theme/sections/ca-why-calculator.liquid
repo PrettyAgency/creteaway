@@ -1,0 +1,38 @@
+<div class="cap">
+<section class="sec" style="background: #E7E4DD">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px,5cqi,72px); align-items: flex-start">
+<div style="flex: 1 1 340px; min-width: 0">
+<div style="margin-bottom: clamp(28px,3.5cqi,48px)"><p class="eye" style="color: #B3202C; margin-bottom: 14px">Run your own numbers</p><h2 class="dsp" style="font-size: clamp(34px,4.2cqi,58px); color: #15171A; max-width: 16em">What is acid costing your fleet each year?</h2><p style="max-width: 38em; margin: 18px 0 0; color: #3A4048">Put in your own figures. Ask your workshop manager if you are unsure. The total shows the yearly cost of the damage acid washing contributes to, so you know what you are weighing Crete-Away+ against.</p></div>
+<p style="margin: 0; font-size: 14px; color: #5B6B7A">Your figures stay on this page. We do not store them.</p>
+</div>
+<div style="flex: 1.2 1 440px; min-width: 0; background: #fff; padding: clamp(22px,3cqi,40px); display: flex; flex-direction: column; gap: 18px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<label>Trucks in your fleet<input type="number" min="0" inputmode="numeric" value="20" data-ca-calc="trucks"></label>
+<label>Repaint cost per truck ($)<input type="number" min="0" inputmode="numeric" value="15000" data-ca-calc="repaint"></label>
+<label>Years between repaints<input type="number" min="1" inputmode="numeric" value="5" data-ca-calc="years"></label>
+<label>Corrosion repairs per truck per year ($)<input type="number" min="0" inputmode="numeric" value="2000" data-ca-calc="repairs"></label>
+<label>Days off the road per truck per year<input type="number" min="0" inputmode="numeric" value="3" data-ca-calc="days"></label>
+<label>Cost of a truck off the road per day ($)<input type="number" min="0" inputmode="numeric" value="1500" data-ca-calc="daily"></label>
+</div>
+<div style="background: #15171A; color: #F3F1EC; padding: 22px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px">
+<span class="eye" style="color: #C9CFD6; font-size: 14px">Your acid-related cost per year</span>
+<span class="dsp" data-ca-calc-total aria-live="polite" style="font-size: clamp(40px,4.4cqi,60px); color: #fff">$190,000</span>
+</div>
+<p style="margin: 0; font-size: 14px; color: #5B6B7A">Example figures are placeholders. Replace them with your own.</p>
+<a class="btn" href="/pages/book-onsite-demo" style="align-self: flex-start">Compare on My Trucks</a>
+</div>
+</div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Why Crete-Away+: Calculat",
+  "settings": [],
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  }
+}
+{% endschema %}

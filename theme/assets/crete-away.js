@@ -1,4 +1,4 @@
-/* Crete-Away+ theme behaviour. Progressive enhancement: every form still works without JavaScript. */
+/* Crete-Away+ theme behaviour. Progressive enhancement: forms and links work without JavaScript. */
 (function () {
   'use strict';
 
@@ -11,8 +11,7 @@
     var input = btn.closest('.ca-qty').querySelector('input');
     var step = parseInt(btn.getAttribute('data-ca-qty-step'), 10) || 0;
     var min = parseInt(input.min, 10) || 1;
-    var next = Math.max(min, (parseInt(input.value, 10) || min) + step);
-    input.value = next;
+    input.value = Math.max(min, (parseInt(input.value, 10) || min) + step);
     input.dispatchEvent(new Event('change', { bubbles: true }));
   });
 
@@ -38,41 +37,24 @@
     button.disabled = true;
     button.textContent = 'Adding...';
 
-    fetch(root + 'cart/add.js', {
-      method: 'POST',
-      headers: { 'Accept': 'application/json' },
-      body: new FormData(form)
-    })
+    fetch(root + 'cart/add.js', { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) })
       .then(function (res) { return res.json().then(function (data) { return { ok: res.ok, data: data }; }); })
       .then(function (r) {
         if (!r.ok) throw new Error(r.data.description || r.data.message || 'Could not add to cart.');
-        return fetch(root + 'cart.js', { headers: { 'Accept': 'application/json' } }).then(function (res) { return res.json(); });
+        return fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then(function (res) { return res.json(); });
       })
       .then(function (cart) {
         setCartCount(cart.item_count);
-        if (msg) {
-          msg.classList.remove('ca-cart-msg--error');
-          msg.innerHTML = 'Added to cart. <a href="' + root + 'cart">View cart</a>';
-        }
-        document.dispatchEvent(new CustomEvent('ca:cart-updated', { detail: cart }));
+        if (msg) msg.innerHTML = 'Added to cart. <a href="' + root + 'cart">View cart</a>';
       })
-      .catch(function (err) {
-        if (msg) {
-          msg.classList.add('ca-cart-msg--error');
-          msg.textContent = err.message;
-        }
-      })
-      .finally(function () {
-        button.disabled = false;
-        button.textContent = label;
-      });
+      .catch(function (err) { if (msg) msg.textContent = err.message; })
+      .finally(function () { button.disabled = false; button.textContent = label; });
   });
 
   /* Before / after slider */
-  document.querySelectorAll('[data-ca-ba]').forEach(function (wrap) {
-    var frame = wrap.querySelector('.ca-ba__frame');
-    var range = wrap.querySelector('input[type="range"]');
-    if (!frame || !range) return;
+  document.querySelectorAll('[data-ca-ba-range]').forEach(function (range) {
+    var frame = range.closest('div').parentElement.querySelector('[data-ca-ba]') || document.querySelector('[data-ca-ba]');
+    if (!frame) return;
     var update = function () { frame.style.setProperty('--pos', range.value + '%'); };
     range.addEventListener('input', update);
     update();
@@ -80,9 +62,7 @@
 
   /* Mobile menu: close on link click and on Escape */
   document.querySelectorAll('[data-ca-menu]').forEach(function (menu) {
-    menu.addEventListener('click', function (e) {
-      if (e.target.closest('.ca-menu__panel a')) menu.removeAttribute('open');
-    });
+    menu.addEventListener('click', function (e) { if (e.target.closest('nav a')) menu.removeAttribute('open'); });
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && menu.hasAttribute('open')) {
         menu.removeAttribute('open');
@@ -91,18 +71,80 @@
     });
   });
 
-  /* Buttons such as "Enquire About Trade & Bulk Supply" preselect the matching enquiry type on the form */
-  document.addEventListener('click', function (e) {
-    var link = e.target.closest('[data-ca-enquiry]');
-    if (!link) return;
-    var wanted = link.getAttribute('data-ca-enquiry');
-    document.querySelectorAll('[data-ca-enquiry-select]').forEach(function (select) {
-      for (var i = 0; i < select.options.length; i++) {
-        if (select.options[i].text === wanted) select.selectedIndex = i;
-      }
+  /* Demo form: at least one piece of equipment must be chosen */
+  document.querySelectorAll('form[data-ca-contact]').forEach(function (form) {
+    var chips = form.querySelectorAll('[data-ca-chip]');
+    if (!chips.length) return;
+    var note = form.querySelector('[data-ca-chip-msg]');
+    form.addEventListener('submit', function (e) {
+      var any = Array.prototype.some.call(chips, function (c) { return c.checked; });
+      if (note) note.hidden = any;
+      if (!any) { e.preventDefault(); chips[0].focus(); }
     });
   });
 
-  /* Leave room for the mobile sticky bar */
-  if (document.querySelector('.ca-mbar')) document.body.classList.add('ca-has-mbar');
+  /* Why Crete-Away+: acid cost calculator (uses only the visitor's own figures) */
+  document.querySelectorAll('[data-ca-calc-total]').forEach(function (out) {
+    var scope = out.closest('section') || document;
+    var get = function (k) {
+      var el = scope.querySelector('[data-ca-calc="' + k + '"]');
+      return Math.max(0, Number(el && el.value) || 0);
+    };
+    var run = function () {
+      var years = get('years');
+      var total = get('trucks') * ((years > 0 ? get('repaint') / years : 0) + get('repairs') + get('days') * get('daily'));
+      out.textContent = '$' + Math.round(total).toLocaleString('en-AU');
+    };
+    scope.querySelectorAll('[data-ca-calc]').forEach(function (el) { el.addEventListener('input', run); });
+    run();
+  });
+
+  /* Product page: size switcher and gallery */
+  document.querySelectorAll('[data-ca-pdp]').forEach(function (pdp) {
+    var dataEl = document.querySelector('[data-ca-pdp-data]');
+    if (!dataEl) return;
+    var variants = JSON.parse(dataEl.textContent).variants;
+    var main = pdp.querySelector('[data-ca-main]');
+    var packThumb = pdp.querySelector('[data-ca-thumb-pack]');
+    var q = function (sel) { return pdp.querySelector(sel); };
+    var setPressed = function (list, el) { list.forEach(function (b) { b.setAttribute('aria-pressed', b === el ? 'true' : 'false'); }); };
+    var thumbs = pdp.querySelectorAll('[data-ca-thumb]');
+    var sizes = pdp.querySelectorAll('[data-ca-size]');
+
+    sizes.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var v = variants.filter(function (x) { return String(x.id) === btn.getAttribute('data-ca-size'); })[0];
+        if (!v) return;
+        setPressed(sizes, btn);
+        var bulk = v.size === '200 L' || v.size === '1,000 L';
+        q('[data-ca-variant-id]').value = v.id;
+        q('[data-ca-price]').textContent = v.price;
+        q('[data-ca-price-note]').textContent = bulk ? 'inc. GST + freight' : 'inc. GST';
+        if (q('[data-ca-size-label]')) q('[data-ca-size-label]').textContent = v.size;
+        if (q('[data-ca-size-use]')) q('[data-ca-size-use]').textContent = v.use;
+        q('[data-ca-ship]').textContent = bulk ? 'Freight calculated at checkout' : 'Ships Australia-wide';
+        q('[data-ca-quote]').hidden = !bulk;
+        q('[data-ca-badge]').hidden = v.size !== '20 L';
+        var atc = q('[data-ca-atc-button]');
+        atc.disabled = !v.available;
+        atc.textContent = v.available ? 'Add to Cart' : 'Sold Out';
+        if (v.img) {
+          main.src = v.img;
+          main.alt = main.alt.replace(/\S+ L$|[\d,]+ L$/, v.size);
+          if (packThumb) { packThumb.setAttribute('data-ca-thumb', v.img); packThumb.querySelector('img').src = v.img; setPressed(thumbs, packThumb); }
+        }
+        try { history.replaceState({}, '', v.url); } catch (err) {}
+      });
+    });
+
+    thumbs.forEach(function (t) {
+      t.addEventListener('click', function () {
+        main.src = t.getAttribute('data-ca-thumb');
+        setPressed(thumbs, t);
+      });
+    });
+  });
+
+  /* Leave room for the mobile buy bar */
+  if (document.querySelector('.ca-mbar-wrap')) document.body.classList.add('ca-has-mbar');
 })();

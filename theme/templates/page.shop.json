@@ -1,0 +1,18 @@
+{
+  "sections": {
+    "shop-page-header": {
+      "type": "ca-shop-shop-page-header",
+      "settings": {}
+    },
+    "concrete-remover": {
+      "type": "ca-shop-concrete-remover",
+      "settings": {
+        "product": "crete-away-concrete-remover"
+      }
+    }
+  },
+  "order": [
+    "shop-page-header",
+    "concrete-remover"
+  ]
+}

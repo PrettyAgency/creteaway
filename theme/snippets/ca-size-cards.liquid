@@ -1,0 +1,83 @@
+{%- doc -%}
+  The four Crete-Away+ size cards (5 L, 20 L, 200 L, 1,000 L), as approved in the design.
+  Each card adds its own variant of ONE product to the cart. Variants are matched by Size value.
+  Prices, availability and links come from Shopify, so they update when the product changes.
+
+  @param {product} product - The Crete-Away+ product (one product, Size option with 4 variants)
+
+  @example
+  {% render 'ca-size-cards', product: section.settings.product %}
+{%- enddoc -%}
+{%- liquid
+  assign sizes = '5 L|20 L|200 L|1,000 L' | split: '|'
+  assign blurbs = 'Trial size for tools, small plant and first-time users.|The workhorse size for owner-drivers & small fleets.|Drum supply for depots and batching plants.|IBC supply for fleets and high-volume washdown bays.' | split: '|'
+  assign images = 'crete-away-concrete-remover-20-litre.png|crete-away-concrete-remover-20-litre.png|crete-away-concrete-remover-1000-litre-ibc.jpg|crete-away-concrete-remover-1000-litre-ibc.jpg' | split: '|'
+  assign alts = 'Crete-Away+ 5 litre container|Crete-Away+ 20 litre container|Crete-Away+ concrete remover, 200 litre drum|Crete-Away+ 1,000 litre IBC' | split: '|'
+-%}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: clamp(16px,2cqi,24px)">
+  {%- for size in sizes -%}
+    {%- liquid
+      assign i = forloop.index0
+      assign variant = blank
+      if product != blank
+        for v in product.variants
+          if v.option1 == size or v.title == size
+            assign variant = v
+            break
+          endif
+        endfor
+      endif
+      assign freight = false
+      if i > 1
+        assign freight = true
+      endif
+      assign card_img = images[i] | asset_url
+      if variant.featured_image != blank
+        assign card_img = variant.featured_image | image_url: width: 600
+      endif
+      assign link = product.url | default: '/products/crete-away-concrete-remover'
+      if variant != blank
+        assign link = variant.url
+      endif
+    -%}
+    <div class="card" style="background: #fff; display: flex; flex-direction: column;{% if i == 1 %} outline: 2px solid #15171A;{% endif %}">
+      <div style="position: relative; height: 240px; background: #fff; border-bottom: 1px solid #E7E4DD; display: flex; align-items: {% if freight %}center{% else %}flex-end{% endif %}; justify-content: center; padding: {% if freight %}0{% elsif i == 1 %}20px 24px 16px{% else %}56px 24px 16px{% endif %}; box-sizing: border-box; overflow: hidden">
+        {%- if i == 1 -%}
+          <span class="eye" style="position: absolute; left: 12px; top: 12px; background: #15171A; color: #fff; padding: 6px 10px; font-size: 13px">Most popular</span>
+        {%- endif -%}
+        <img loading="lazy" src="{{ card_img }}" alt="{{ alts[i] }}" width="600" height="600" style="display: block; height: 100%; width: 100%; object-fit: contain; object-position: center {% if freight %}center{% else %}bottom{% endif %}">
+      </div>
+      <div style="padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1">
+        <h3 class="dsp" style="font-size: 25px; white-space: nowrap"><a href="{{ link }}" style="color: inherit; text-decoration: none">Crete-Away+ {{ size }}</a></h3>
+        <p style="margin: 0; font-size: 15px; color: #3A4048">{{ blurbs[i] | escape }}</p>
+        <p class="dsp" style="font-size: 28px; margin: 8px 0 14px">
+          {%- if variant != blank -%}{{ variant.price | money_without_trailing_zeros }}{%- else -%}[PRICE]{%- endif %}
+          <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 13px; text-transform: none; color: #3A4048">inc. GST{% if freight %} + freight{% endif %}</span>
+        </p>
+        {%- if variant != blank -%}
+          {%- form 'product', product, data-ca-atc: '', style: 'margin-top: auto' -%}
+            <input type="hidden" name="id" value="{{ variant.id }}">
+            <div style="display: flex; gap: 10px">
+              <div class="ca-qty" role="group" aria-label="Quantity, {{ size }}" style="display: flex; align-items: center; border: 1px solid #C9C5BB">
+                <button type="button" data-ca-qty-step="-1" aria-label="Decrease quantity" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">−</button>
+                <input type="number" name="quantity" value="1" min="1" aria-label="Quantity">
+                <button type="button" data-ca-qty-step="1" aria-label="Increase quantity" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">+</button>
+              </div>
+              <button type="submit" class="btn" style="flex: 1; padding: 0 12px"{% unless variant.available %} disabled{% endunless %}>
+                {%- if variant.available -%}Add to Cart{%- else -%}Sold Out{%- endif -%}
+              </button>
+            </div>
+          {%- endform -%}
+          <p class="ca-cart-msg" data-ca-cart-msg role="status"></p>
+        {%- else -%}
+          <button type="button" class="btn" style="margin-top: auto" disabled>Add to Cart</button>
+        {%- endif -%}
+        {%- if freight -%}
+          <a href="/pages/trade-bulk-supply" style="font-size: 14px; margin-top: 8px">Or get a delivered quote</a>
+        {%- else -%}
+          <span style="font-size: 14px; margin-top: 8px; color: #3A4048">Ships Australia-wide</span>
+        {%- endif -%}
+      </div>
+    </div>
+  {%- endfor -%}
+</div>

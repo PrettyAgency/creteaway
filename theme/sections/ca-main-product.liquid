@@ -1,0 +1,139 @@
+{%- comment -%}
+  Crete-Away+ product page buy box, ported from the approved design (Product.dc.html).
+  One product with a Size option. Choosing a size swaps the image, price, size note, shipping line,
+  quote link and URL (?variant=), so each size has its own shareable address.
+{%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign size_names = '5 L|20 L|200 L|1,000 L' | split: '|'
+  assign size_uses = 'Trial size for tools, small plant and first-time users.|The workhorse size for owner-drivers and small fleets.|Drum supply for depots and batching plants.|IBC supply for fleets and high-volume washdown bays.' | split: '|'
+  assign size_imgs = 'crete-away-concrete-remover-20-litre.png|crete-away-concrete-remover-20-litre.png|crete-away-concrete-remover-1000-litre-ibc.jpg|crete-away-concrete-remover-1000-litre-ibc.jpg' | split: '|'
+  assign is_bulk = false
+  if current.option1 == '200 L' or current.option1 == '1,000 L'
+    assign is_bulk = true
+  endif
+  assign idx = 1
+  assign use = ''
+  for s in size_names
+    if s == current.option1
+      assign idx = forloop.index0
+      assign use = size_uses[forloop.index0]
+    endif
+  endfor
+  if current.featured_image != blank
+    assign main_src = current.featured_image | image_url: width: 1400
+  elsif product.featured_image != blank
+    assign main_src = product.featured_image | image_url: width: 1400
+  else
+    assign main_src = size_imgs[idx] | asset_url
+  endif
+-%}
+<div class="cap">
+<div style="background: #FFFFFF; padding: 18px clamp(20px,5cqi,80px) 0">
+<nav class="wrap" aria-label="Breadcrumb" style="font-size: 14px; color: #5B6B7A"><a href="{{ routes.root_url }}" style="color: #5B6B7A">Home</a> / <a href="/pages/shop" style="color: #5B6B7A">Shop</a> / <span style="color: #15171A">{{ product.title }}</span></nav>
+</div>
+
+<section class="pdp" data-ca-pdp style="background: #FFFFFF; padding: clamp(24px,3cqi,40px) clamp(20px,5cqi,80px) clamp(56px,7cqi,100px)">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px,4.5cqi,72px); align-items: flex-start">
+
+<div style="flex: 1.1 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="background: #fff; border: 1px solid #E7E4DD; aspect-ratio: 1; display: flex; align-items: center; justify-content: center; overflow: hidden; position: relative">
+<span class="eye" data-ca-badge style="position: absolute; left: 16px; top: 16px; background: #15171A; color: #fff; padding: 6px 10px; font-size: 13px"{% unless current.option1 == '20 L' %} hidden{% endunless %}>Most popular</span>
+<img data-ca-main src="{{ main_src }}" alt="{{ product.title | escape }} {{ current.option1 | escape }}" width="1400" height="1400" fetchpriority="high" style="width: 100%; height: 100%; object-fit: contain; display: block">
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px">
+{%- if product.media.size > 1 -%}
+  {%- for media in product.media limit: 8 -%}
+    {%- if media.media_type == 'image' -%}
+      <button type="button" class="thumb" data-ca-thumb="{{ media | image_url: width: 1400 }}" aria-label="View image {{ forloop.index }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}"><img loading="lazy" src="{{ media | image_url: width: 300 }}" alt="" width="300" height="300" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+    {%- endif -%}
+  {%- endfor -%}
+{%- else -%}
+  {%- assign extras = 'concrete-remover-foam-applied-to-hardened-concrete.jpg|concrete-removal-before-after-steel-panel.jpg|rinsing-clean-agitator-truck-chute.jpg' | split: '|' -%}
+  <button type="button" class="thumb" data-ca-thumb="{{ main_src }}" data-ca-thumb-pack aria-label="View pack" aria-pressed="true"><img loading="lazy" src="{{ main_src }}" alt="" width="300" height="300" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+  {%- for x in extras -%}
+    <button type="button" class="thumb" data-ca-thumb="{{ x | asset_url }}" aria-label="View image {{ forloop.index | plus: 1 }}" aria-pressed="false"><img loading="lazy" src="{{ x | asset_url }}" alt="" width="300" height="300" style="width: 100%; height: 100%; object-fit: cover; display: block"></button>
+  {%- endfor -%}
+{%- endif -%}
+</div>
+</div>
+
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+<div>
+<p class="eye" style="color: #B3202C; margin-bottom: 12px">Premium concrete remover</p>
+<h1 class="dsp" style="font-size: clamp(38px,4.4cqi,60px)">{{ product.title }}</h1>
+<p style="margin: 14px 0 0; color: #3A4048">Removes hardened concrete from trucks, plant and tools with a low-corrosive foam. No hydrochloric acid.</p>
+</div>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span class="dsp" style="font-size: 44px" data-ca-price>{{ current.price | money_without_trailing_zeros }}</span><span style="font-size: 15px; color: #3A4048" data-ca-price-note>inc. GST{% if is_bulk %} + freight{% endif %}</span></div>
+
+{%- form 'product', product, data-ca-atc: '', class: 'ca-cform' -%}
+<input type="hidden" name="id" value="{{ current.id }}" data-ca-variant-id>
+{%- unless product.has_only_default_variant -%}
+<fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
+<legend style="font-size: 14px; color: #3A4048; margin-bottom: 10px; padding: 0">{{ product.options.first }}: <strong style="color: #15171A" data-ca-size-label>{{ current.option1 }}</strong></legend>
+<div class="sizes">
+{%- for v in product.variants -%}
+<button type="button" class="size" data-ca-size="{{ v.id }}" aria-pressed="{% if v.id == current.id %}true{% else %}false{% endif %}">{{ v.option1 }}</button>
+{%- endfor -%}
+</div>
+<p style="margin: 12px 0 0; font-size: 15px; color: #3A4048" data-ca-size-use>{{ use }}</p>
+</fieldset>
+{%- endunless -%}
+<div style="display: flex; gap: 10px">
+<div class="ca-qty" role="group" aria-label="Quantity" style="display: flex; align-items: center; border: 1px solid #C9C5BB"><button type="button" data-ca-qty-step="-1" aria-label="Decrease quantity" style="width: 44px; height: 54px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">−</button><input type="number" name="quantity" value="1" min="1" aria-label="Quantity" style="height: 54px"><button type="button" data-ca-qty-step="1" aria-label="Increase quantity" style="width: 44px; height: 54px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">+</button></div>
+<button type="submit" class="btn" style="flex: 1; min-height: 56px" data-ca-atc-button{% unless current.available %} disabled{% endunless %}>{% if current.available %}Add to Cart{% else %}Sold Out{% endif %}</button>
+</div>
+{%- endform -%}
+<p class="ca-cart-msg" data-ca-cart-msg role="status" style="margin-top: -8px"></p>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-size: 14px; color: #3A4048"><span data-ca-ship>{% if is_bulk %}Freight calculated at checkout{% else %}Ships Australia-wide{% endif %}</span><a href="/pages/trade-bulk-supply" data-ca-quote{% unless is_bulk %} hidden{% endunless %}>Or get a delivered quote</a></div>
+
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; border-top: 1px solid #DAD6CC; border-left: 1px solid #DAD6CC">
+<div style="padding: 14px 16px; border-right: 1px solid #DAD6CC; border-bottom: 1px solid #DAD6CC"><div class="dsp" style="font-size: 20px">No hydrochloric acid</div><div style="font-size: 13px; color: #5B6B7A">Low-corrosive formula</div></div>
+<div style="padding: 14px 16px; border-right: 1px solid #DAD6CC; border-bottom: 1px solid #DAD6CC"><div class="dsp" style="font-size: 20px">Clings as foam</div><div style="font-size: 13px; color: #5B6B7A">Holds on vertical surfaces</div></div>
+<div style="padding: 14px 16px; border-right: 1px solid #DAD6CC; border-bottom: 1px solid #DAD6CC"><div class="dsp" style="font-size: 20px">Very low fume</div><div style="font-size: 13px; color: #5B6B7A">Safer for your crew</div></div>
+<div style="padding: 14px 16px; border-right: 1px solid #DAD6CC; border-bottom: 1px solid #DAD6CC"><div class="dsp" style="font-size: 20px">Biodegradable</div><div style="font-size: 13px; color: #5B6B7A">Non-flammable</div></div>
+</div>
+
+<div>
+<details open><summary>Description</summary><div style="margin: 0 0 20px; color: #3A4048">{%- if product.description != blank -%}{{ product.description }}{%- else -%}<p>Crete-Away+ breaks down the cement that binds hardened concrete, so the build-up rinses or wipes away. It goes on as a dense foam that clings to chutes, hoppers and drums, and it contains no muriatic, hydrochloric, hydrofluoric, sulfuric or phosphoric acid. Developed in the UK and manufactured under licence in Australia.</p>{%- endif -%}</div></details>
+<details><summary>How to use</summary><p style="margin: 0 0 20px; color: #3A4048">Foam or brush it onto the concrete, neat or diluted to the manufacturer's instructions. Leave it 10-20 minutes, then rinse or wipe away. For thick or old deposits, scrub with a stiff brush and apply a second coat. <a href="/pages/how-it-works">Full instructions</a></p></details>
+<details><summary>Suitable surfaces</summary><p style="margin: 0 0 20px; color: #3A4048">Steel, aluminium, wood, plastic, rubber, fibreglass, glass and painted surfaces, when used as directed.</p></details>
+<details><summary>Shipping &amp; delivery</summary><p style="margin: 0 0 20px; color: #3A4048">5 L and 20 L ship Australia-wide. 200 L drums and 1,000 L IBCs travel by freight, calculated at checkout, or ask for a delivered quote.</p></details>
+<details><summary>Safety Data Sheet</summary><p style="margin: 0 0 20px; color: #3A4048">Handling, storage, PPE and first aid information. {% if settings.ca_sds_url != blank %}<a href="{{ settings.ca_sds_url }}" target="_blank" rel="noopener">Download the SDS (PDF)</a>{% else %}Available on request - <a href="/pages/contact">ask us for a copy</a>.{% endif %}</p></details>
+</div>
+</div>
+</div>
+</section>
+</div>
+
+<script type="application/json" data-ca-pdp-data>
+{
+  "variants": [
+    {%- for v in product.variants -%}
+      {%- liquid
+        assign v_use = ''
+        assign v_img = ''
+        for s in size_names
+          if s == v.option1
+            assign v_use = size_uses[forloop.index0]
+            assign v_img = size_imgs[forloop.index0] | asset_url
+          endif
+        endfor
+        if v.featured_image != blank
+          assign v_img = v.featured_image | image_url: width: 1400
+        endif
+      -%}
+      {"id": {{ v.id }}, "size": {{ v.option1 | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "available": {{ v.available | json }}, "use": {{ v_use | json }}, "img": {{ v_img | json }}, "url": {{ v.url | json }}}{% unless forloop.last %},{% endunless %}
+    {%- endfor -%}
+  ]
+}
+</script>
+<script type="application/ld+json">{{ product | structured_data }}</script>
+
+{% schema %}
+{
+  "name": "Crete-Away+ product",
+  "enabled_on": { "templates": ["product"] },
+  "settings": []
+}
+{% endschema %}

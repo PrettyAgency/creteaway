@@ -1,92 +1,31 @@
 {
   "sections": {
-    "header": {
-      "type": "ca-page-header",
-      "settings": {
-        "eyebrow": "Trade & bulk supply"
-      }
+    "page-header": {
+      "type": "ca-tradebulk-page-header",
+      "settings": {}
     },
-    "bulk": {
-      "type": "ca-bulk-band",
-      "settings": {
-        "btn_link": "#enquire"
-      }
+    "tiers": {
+      "type": "ca-tradebulk-tiers",
+      "settings": {}
     },
-    "form": {
-      "type": "ca-enquiry-form",
-      "settings": {
-        "anchor": "enquire",
-        "eyebrow": "Talk to us",
-        "heading": "Tailored supply for your operation.",
-        "text": "<p>Tell us roughly how much you use and where it needs to go. We'll come back with a delivered price for drums, IBCs or ongoing bulk supply.</p>",
-        "form_heading": "Request a delivery quote",
-        "default_enquiry": "Trade & bulk supply (5,000 L+)",
-        "button_label": "Request a Quote"
-      }
+    "what-you-get": {
+      "type": "ca-tradebulk-what-you-get",
+      "settings": {}
     },
-    "logos": {
-      "type": "ca-logo-strip",
-      "blocks": {
-        "logo-1": {
-          "type": "logo",
-          "settings": {
-            "name": "Holcim",
-            "height": 26
-          }
-        },
-        "logo-2": {
-          "type": "logo",
-          "settings": {
-            "name": "Heidelberg Materials",
-            "height": 36
-          }
-        },
-        "logo-3": {
-          "type": "logo",
-          "settings": {
-            "name": "Tarmac",
-            "height": 40
-          }
-        },
-        "logo-4": {
-          "type": "logo",
-          "settings": {
-            "name": "Breedon",
-            "height": 42
-          }
-        },
-        "logo-5": {
-          "type": "logo",
-          "settings": {
-            "name": "Anglo American",
-            "height": 32
-          }
-        },
-        "logo-6": {
-          "type": "logo",
-          "settings": {
-            "name": "Tata Steel",
-            "height": 40
-          }
-        }
-      },
-      "block_order": [
-        "logo-1",
-        "logo-2",
-        "logo-3",
-        "logo-4",
-        "logo-5",
-        "logo-6"
-      ],
-      "settings": {
-        "heading": "Used by leading materials producers"
-      }
+    "quote-form": {
+      "type": "ca-tradebulk-quote-form",
+      "settings": {}
+    },
+    "closing-cta": {
+      "type": "ca-tradebulk-closing-cta",
+      "settings": {}
     }
   },
   "order": [
-    "header",
-    "bulk",
-    "form",
-    "logos"
+    "page-header",
+    "tiers",
+    "what-you-get",
+    "quote-form",
+    "closing-cta"
   ]
 }

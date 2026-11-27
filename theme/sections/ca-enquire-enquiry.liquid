@@ -1,0 +1,52 @@
+<div class="cap">
+<section class="sec" style="background: #E7E4DD; padding-top: clamp(40px,5cqi,72px); padding-bottom: clamp(48px,6cqi,88px)">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px,5cqi,72px); align-items: flex-start">
+<div style="flex: 1 1 300px; min-width: 0; max-width: 420px; display: flex; flex-direction: column; gap: 32px">
+<div style="border-left: 3px solid #B3202C; padding: 4px 0 4px 20px">
+<p style="margin: 0 0 4px; font-size: 14px; color: #5B6B7A">Prefer to talk?</p>
+<div class="dsp" style="font-size: 26px">James Yerbury</div>
+<div style="font-size: 15px; color: #3A4048">Delmix Engineering</div>
+<a href="tel:0434364677" class="dsp" style="font-size: 36px; color: #15171A; text-decoration: none; display: inline-block; margin-top: 6px">0434 364 677</a>
+</div>
+<div style="background: #fff; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px">
+<p class="eye" style="color: #5B6B7A; font-size: 13px; margin: 0">Looking for something specific?</p>
+<a href="/pages/book-onsite-demo" style="font-weight: 600">Book an onsite demo</a>
+<a href="/pages/trade-bulk-supply" style="font-weight: 600">Get a bulk or trade quote</a>
+<a href="/pages/shop" style="font-weight: 600">Shop Crete-Away+</a>
+</div>
+</div>
+<div style="flex: 1.4 1 480px; min-width: 0; background: #FFFFFF; padding: clamp(22px,3cqi,40px); display: flex; flex-direction: column; gap: 20px">
+{% form 'contact', class: 'ca-cform', data-ca-contact: '' %}
+{% if form.posted_successfully? %}<p class="ca-form-ok" role="status">Thanks - we have your enquiry and will be in touch shortly.</p>{% endif %}
+{% if form.errors %}<div class="ca-form-err" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+<input type="hidden" name="contact[Form]" value="General enquiry">
+
+<h2 class="dsp" style="font-size: 30px">Send an enquiry</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label><span>Full name <span class="req" aria-hidden="true">*</span></span><input name="contact[name]" type="text" autocomplete="name" required></label>
+<label>Business name<input name="contact[Business name]" type="text" autocomplete="organization"></label>
+<label><span>Email <span class="req" aria-hidden="true">*</span></span><input name="contact[email]" type="email" autocomplete="email" required></label>
+<label>Phone<input name="contact[phone]" type="tel" autocomplete="tel"></label>
+<label style="grid-column: 1 / -1">What is it about?<select name="contact[What is it about]"><option>Product question</option><option>Pricing and orders</option><option>Delivery and freight</option><option>Safety Data Sheet or technical data</option><option>Something else</option></select></label>
+</div>
+<label><span>Message <span class="req" aria-hidden="true">*</span></span><textarea name="contact[body]" rows="6" required placeholder="How can we help?" style="padding: 12px 14px; min-height: 150px; resize: vertical"></textarea></label>
+<button type="submit" class="btn" style="cursor: pointer">Send Enquiry</button>
+<p style="margin: -6px 0 0; font-size: 13px; color: #5B6B7A">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+
+{% endform %}
+</div>
+</div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Enquire: Enquiry",
+  "settings": [],
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  }
+}
+{% endschema %}

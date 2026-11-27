@@ -1520,6 +1520,12 @@
         "type": "url",
         "id": "ca_linkedin_url",
         "label": "LinkedIn URL"
+      },
+      {
+        "type": "url",
+        "id": "ca_sds_url",
+        "label": "Safety Data Sheet (SDS) PDF link",
+        "info": "Upload the PDF in Content > Files and paste its link here. Every Download SDS button uses it; until then they link to the Enquire page."
       }
     ]
   }

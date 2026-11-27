@@ -1,123 +1,31 @@
 {
   "sections": {
-    "header": {
-      "type": "ca-page-header",
-      "settings": {
-        "eyebrow": "Applications"
-      }
+    "page-header": {
+      "type": "ca-applications-page-header",
+      "settings": {}
     },
-    "applications": {
-      "type": "ca-applications",
-      "blocks": {
-        "tag-1": {
-          "type": "tag",
-          "settings": {
-            "label": "Agitator & mixer trucks"
-          }
-        },
-        "tag-2": {
-          "type": "tag",
-          "settings": {
-            "label": "Chutes, hoppers & frames"
-          }
-        },
-        "tag-3": {
-          "type": "tag",
-          "settings": {
-            "label": "Concrete pumps"
-          }
-        },
-        "tag-4": {
-          "type": "tag",
-          "settings": {
-            "label": "Batching plants"
-          }
-        },
-        "tag-5": {
-          "type": "tag",
-          "settings": {
-            "label": "Formwork & moulds"
-          }
-        },
-        "tag-6": {
-          "type": "tag",
-          "settings": {
-            "label": "Screeds, vibrators & augers"
-          }
-        },
-        "tag-7": {
-          "type": "tag",
-          "settings": {
-            "label": "Saws, shovels & finishing tools"
-          }
-        }
-      },
-      "block_order": [
-        "tag-1",
-        "tag-2",
-        "tag-3",
-        "tag-4",
-        "tag-5",
-        "tag-6",
-        "tag-7"
-      ],
-      "settings": {
-        "flush_top": true,
-        "heading": "Equipment it cleans",
-        "link_label": "",
-        "link": ""
-      }
+    "equipment-grid": {
+      "type": "ca-applications-equipment-grid",
+      "settings": {}
     },
-    "how": {
-      "type": "ca-how-it-works",
-      "blocks": {
-        "step-1": {
-          "type": "step",
-          "settings": {
-            "title": "Apply",
-            "image_alt": "Foam lance applying Crete-Away+ concrete remover foam to hardened concrete on steel",
-            "text": "Spray or brush Crete-Away+ onto the hardened concrete. The foam clings, even on vertical surfaces."
-          }
-        },
-        "step-2": {
-          "type": "step",
-          "settings": {
-            "title": "Allow it to work",
-            "image_alt": "Crete-Away+ foam working into hardened concrete build-up",
-            "text": "Leave for approximately 10-20 minutes, depending on the build-up and the manufacturer's instructions."
-          }
-        },
-        "step-3": {
-          "type": "step",
-          "settings": {
-            "title": "Rinse",
-            "image_alt": "Operator rinsing a clean steel agitator truck chute",
-            "text": "Rinse or wipe away the loosened residue. That is the whole process."
-          }
-        }
-      },
-      "block_order": [
-        "step-1",
-        "step-2",
-        "step-3"
-      ],
-      "settings": {
-        "eyebrow": "On any surface",
-        "heading": "The same three steps"
-      }
+    "proof-strip": {
+      "type": "ca-applications-proof-strip",
+      "settings": {}
     },
-    "final": {
-      "type": "ca-final-cta",
-      "settings": {
-        "btn1_link": "/products/crete-away-concrete-remover",
-        "btn2_link": "/pages/trade-bulk-supply"
-      }
+    "who-uses-it": {
+      "type": "ca-applications-who-uses-it",
+      "settings": {}
+    },
+    "closing-cta": {
+      "type": "ca-applications-closing-cta",
+      "settings": {}
     }
   },
   "order": [
-    "header",
-    "applications",
-    "how",
-    "final"
+    "page-header",
+    "equipment-grid",
+    "proof-strip",
+    "who-uses-it",
+    "closing-cta"
   ]
 }

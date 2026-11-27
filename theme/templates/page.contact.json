@@ -1,20 +1,16 @@
 {
   "sections": {
-    "header": {
-      "type": "ca-page-header",
-      "settings": {
-        "eyebrow": "Contact"
-      }
+    "page-header": {
+      "type": "ca-enquire-page-header",
+      "settings": {}
     },
-    "form": {
-      "type": "ca-enquiry-form",
-      "settings": {
-        "anchor": "demo"
-      }
+    "enquiry": {
+      "type": "ca-enquire-enquiry",
+      "settings": {}
     }
   },
   "order": [
-    "header",
-    "form"
+    "page-header",
+    "enquiry"
   ]
 }

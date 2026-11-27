@@ -1,0 +1,51 @@
+<div class="cap">
+<section id="demo" class="sec" style="background: #E7E4DD; color: #15171A">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px,6cqi,88px)">
+<div style="flex: 1 1 420px; min-width: 0">
+<p class="eye" style="color: #B3202C; margin-bottom: 18px">Onsite demonstrations</p>
+<h2 class="dsp" style="font-size: clamp(36px,4.3cqi,62px)">Don't just take our word for it. See it on your own equipment.</h2>
+<p style="max-width: 32em; margin: 26px 0 30px; color: #3A4048">Delmix Engineering can arrange an onsite demonstration, so you and your team can watch Crete-Away+ work on your own trucks and plant before you commit to a litre.</p>
+<img loading="lazy" width="1024" height="688" src="{{ 'crete-away-on-site-demonstration.jpg' | asset_url }}" alt="Product specialist demonstrating a foam sprayer on an agitator truck chute for a fleet manager" style="width: 100%; max-width: 560px; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin-bottom: 30px">
+<div style="border-left: 3px solid #B3202C; padding: 4px 0 4px 20px">
+<div class="dsp" style="font-size: 28px">James Yerbury</div>
+<div style="font-size: 15px; color: #3A4048">Delmix Engineering</div>
+<a href="tel:0434364677" class="dsp" style="font-size: 40px; color: #15171A; text-decoration: none; display: inline-block; margin-top: 8px">0434 364 677</a>
+</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; padding: clamp(22px,3cqi,40px); display: flex; flex-direction: column; gap: 16px">
+{% form 'contact', class: 'ca-cform', data-ca-contact: '' %}
+{% if form.posted_successfully? %}<p class="ca-form-ok" role="status">Thanks - we have your enquiry and will be in touch shortly.</p>{% endif %}
+{% if form.errors %}<div class="ca-form-err" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+<input type="hidden" name="contact[Form]" value="Homepage demo booking">
+
+<h3 class="dsp" style="font-size: 30px">Book Onsite Demo</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<label>Name<input name="contact[name]" type="text" autocomplete="name"></label>
+<label>Business name<input name="contact[Business name]" type="text" autocomplete="organization"></label>
+<label>Phone<input name="contact[phone]" type="tel" autocomplete="tel"></label>
+<label>Email<input name="contact[email]" type="email" autocomplete="email" required></label>
+<label>Site postcode<input name="contact[Site postcode]" type="text" inputmode="numeric" autocomplete="postal-code"></label>
+<label>Preferred date<input name="contact[Preferred date]" type="date"></label>
+<label style="grid-column: 1 / -1">I'm also interested in<select name="contact[I'm also interested in]"><option>Just the demonstration</option><option>200 L / 1,000 L delivery quote</option><option>Trade &amp; bulk supply (5,000 L+)</option></select></label>
+</div>
+<label style="flex: 1; display: flex; flex-direction: column">Anything else we should know? (optional)<textarea name="contact[body]" rows="4" placeholder="e.g. fleet size, type of equipment, best time to visit" style="flex: 1; padding: 12px 14px; min-height: 110px; resize: vertical"></textarea></label>
+<button type="submit" class="btn" style="cursor: pointer">Request Demo</button>
+<p style="margin: 0; font-size: 13px; color: #5B6B7A">We will call to arrange a time that suits your site.</p>
+
+{% endform %}
+</div>
+</div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Home: Don-T-Just-Take",
+  "settings": [],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

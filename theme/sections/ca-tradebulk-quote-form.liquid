@@ -1,0 +1,63 @@
+<div class="cap">
+<section id="enquire" class="sec" style="background: #F3F1EC">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px,5cqi,72px); align-items: flex-start">
+<div style="flex: 1 1 320px; min-width: 0; max-width: 440px">
+<div style="margin-bottom: clamp(28px,3.5cqi,48px)"><p class="eye" style="color: #B3202C; margin-bottom: 14px">Get a delivered quote</p><h2 class="dsp" style="font-size: clamp(34px,4.2cqi,58px); color: #15171A; max-width: 16em">Tell us what you use and where it needs to go</h2><p style="max-width: 38em; margin: 18px 0 0; color: #3A4048">We come back with a delivered price for drums, IBCs or ongoing supply.</p></div>
+<div style="border-left: 3px solid #B3202C; padding: 4px 0 4px 20px">
+<p style="margin: 0 0 4px; font-size: 14px; color: #5B6B7A">Prefer to talk?</p>
+<div class="dsp" style="font-size: 26px">James Yerbury</div>
+<div style="font-size: 15px; color: #3A4048">Delmix Engineering</div>
+<a href="tel:0434364677" class="dsp" style="font-size: 36px; color: #15171A; text-decoration: none; display: inline-block; margin-top: 6px">0434 364 677</a>
+</div>
+</div>
+<div style="flex: 1.4 1 480px; min-width: 0; background: #FFFFFF; padding: clamp(22px,3cqi,40px); display: flex; flex-direction: column; gap: 22px">
+{% form 'contact', class: 'ca-cform', data-ca-contact: '' %}
+{% if form.posted_successfully? %}<p class="ca-form-ok" role="status">Thanks - we have your enquiry and will be in touch shortly.</p>{% endif %}
+{% if form.errors %}<div class="ca-form-err" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+<input type="hidden" name="contact[Form]" value="Trade and bulk quote">
+
+<h2 class="dsp" style="font-size: 30px">Request a quote</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label><span>Full name <span class="req" aria-hidden="true">*</span></span><input name="contact[name]" type="text" autocomplete="name" required></label>
+<label><span>Business name <span class="req" aria-hidden="true">*</span></span><input name="contact[Business name]" type="text" autocomplete="organization" required></label>
+<label><span>Phone <span class="req" aria-hidden="true">*</span></span><input name="contact[phone]" type="tel" autocomplete="tel" required></label>
+<label><span>Email <span class="req" aria-hidden="true">*</span></span><input name="contact[email]" type="email" autocomplete="email" required></label>
+<label><span>Delivery postcode <span class="req" aria-hidden="true">*</span></span><input name="contact[Delivery postcode]" type="text" inputmode="numeric" autocomplete="postal-code" maxlength="4" required></label>
+<label>Number of sites<select name="contact[Number of sites]"><option>1</option><option>2-3</option><option>4-10</option><option>10+</option></select></label>
+<label>Format<select name="contact[Format]"><option>200 L drums</option><option>1,000 L IBCs</option><option>Contract supply (5,000 L+)</option><option>Not sure yet</option></select></label>
+<label>Estimated use per month<input name="contact[Estimated use per month]" type="text" placeholder="e.g. 400 L, or 2 IBCs"></label>
+</div>
+<label>Anything else? (optional)<textarea name="contact[body]" rows="4" placeholder="e.g. fleet size, delivery access, current supplier" style="padding: 12px 14px; min-height: 110px; resize: vertical"></textarea></label>
+<button type="submit" class="btn" style="cursor: pointer">Request a Quote</button>
+<p style="margin: -8px 0 0; font-size: 13px; color: #5B6B7A">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
+
+{% endform %}
+</div>
+</div>
+</section>
+<section style="background: #F3F1EC; padding: 30px clamp(20px,5cqi,80px)">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 22px">
+<p class="eye" style="color: #5B6B7A; font-size: 14px; text-align: center">Used by leading materials producers</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; opacity: .85">
+<img loading="lazy" width="398" height="92" src="{{ 'customer-logo-aggregate-industries-white.png' | asset_url }}" alt="Holcim" style="filter: invert(1); height: 26px; width: auto">
+<img loading="lazy" width="400" height="119" src="{{ 'customer-logo-hanson-white.png' | asset_url }}" alt="Heidelberg Materials" style="filter: invert(1); height: 36px; width: auto">
+<img loading="lazy" width="400" height="120" src="{{ 'customer-logo-tarmac-white.png' | asset_url }}" alt="Tarmac" style="filter: invert(1); height: 40px; width: auto">
+<img loading="lazy" width="400" height="151" src="{{ 'customer-logo-breedon-white.png' | asset_url }}" alt="Breedon" style="filter: invert(1); height: 42px; width: auto">
+<img loading="lazy" width="400" height="90" src="{{ 'customer-logo-anglo-american-white.png' | asset_url }}" alt="Anglo American" style="filter: invert(1); height: 32px; width: auto">
+<img loading="lazy" width="400" height="117" src="{{ 'customer-logo-tata-steel-white.png' | asset_url }}" alt="Tata Steel" style="filter: invert(1); height: 40px; width: auto">
+</div>
+</div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Trade & Bulk: Quote-Form",
+  "settings": [],
+  "enabled_on": {
+    "templates": [
+      "page"
+    ]
+  }
+}
+{% endschema %}

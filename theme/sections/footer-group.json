@@ -1,28 +1,14 @@
 {
-  "name": "t:sections.footer.name",
   "type": "footer",
+  "name": "Footer group",
   "sections": {
     "footer": {
       "type": "ca-footer",
-      "settings": {
-        "menu_1_heading": "Product",
-        "menu_1": "footer",
-        "menu_2_heading": "Buy",
-        "menu_2": "footer-buy",
-        "contact_heading": "Contact",
-        "contact_link_label": "Book an on-site demonstration",
-        "contact_link": "/pages/contact",
-        "show_payment_icons": true
-      }
+      "settings": {}
     },
     "mobile-bar": {
       "type": "ca-mobile-bar",
-      "settings": {
-        "btn1_label": "Shop Now",
-        "btn1_link": "/products/crete-away-concrete-remover",
-        "btn2_label": "Book a Demo",
-        "btn2_link": "/pages/contact"
-      }
+      "settings": {}
     }
   },
   "order": [

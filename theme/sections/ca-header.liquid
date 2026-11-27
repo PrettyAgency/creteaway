@@ -1,77 +1,28 @@
-{%- liquid
-  assign menu = section.settings.menu
-  assign logo = section.settings.logo | default: settings.logo
--%}
-<div class="ca">
-  <header class="ca-header">
-    <div class="ca-wrap ca-header__bar">
-      <a class="ca-header__logo" href="{{ routes.root_url }}">
-        {%- if logo != blank -%}
-          {{
-            logo
-            | image_url: width: 480
-            | image_tag:
-              widths: '160, 240, 320, 480',
-              sizes: '200px',
-              alt: shop.name,
-              loading: 'eager',
-              style: 'height: 34px; width: auto;'
-          }}
-        {%- else -%}
-          <span class="ca-dsp" style="font-size: 30px; color: var(--ca-ink);">{{ shop.name }}</span>
-        {%- endif -%}
-      </a>
-
-      <nav class="ca-header__nav" aria-label="Main">
-        {%- for link in menu.links -%}
-          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
-        {%- endfor -%}
-      </nav>
-
-      <div class="ca-header__actions">
-        {%- if section.settings.cta_label != blank -%}
-          <a class="ca-btn ca-header__cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
-        {%- endif -%}
-        <a
-          class="ca-icon-btn"
-          href="{{ routes.cart_url }}"
-          data-ca-cart-link
-          aria-label="Cart, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}"
-        >
-          {%- render 'ca-icon', icon: 'cart' -%}
-          <span class="ca-cart-count" data-ca-cart-count{% if cart.item_count < 1 %} hidden{% endif %}>
-            {{- cart.item_count -}}
-          </span>
-        </a>
-        <details class="ca-menu" data-ca-menu>
-          <summary class="ca-icon-btn" aria-label="Menu">
-            {%- render 'ca-icon', icon: 'menu', size: 26, class: 'ca-ic-open' -%}
-            {%- render 'ca-icon', icon: 'close', size: 26, class: 'ca-ic-close' -%}
-          </summary>
-          <nav class="ca-menu__panel" aria-label="Mobile">
-            {%- for link in menu.links -%}
-              <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
-            {%- endfor -%}
-            {%- if section.settings.cta_label != blank -%}
-              <a class="ca-btn" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
-            {%- endif -%}
-          </nav>
-        </details>
-      </div>
-    </div>
-  </header>
+<div class="cap">
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #DAD6CC; padding: 0 clamp(20px,5cqi,80px)">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px">
+<a href="{{ routes.root_url }}" aria-label="Crete-Away+ home" style="display: flex"><img loading="lazy" width="768" height="153" src="{{ 'crete-away-logo-dark.png' | asset_url }}" alt="Crete-Away+" style="height: 34px; width: auto"></a>
+<nav class="navl" aria-label="Main" style="display: flex; gap: 30px">
+<a href="/pages/why-crete-away">Why Crete-Away+</a><a href="/pages/how-it-works">How It Works</a><a href="/pages/applications">Applications</a><a href="/pages/book-onsite-demo">Book Onsite Demo</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 14px">
+<a class="btn navcta" href="/pages/shop" style="min-height: 44px; font-size: 17px; padding: 0 20px">Shop</a>
+<a href="{{ routes.cart_url }}" data-ca-cart-link aria-label="Cart, {{ cart.item_count }} items" style="position: relative; display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #15171A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg><span data-ca-cart-count aria-hidden="true" style="position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: #B3202C; color: #fff; font-size: 11px; font-weight: 600; line-height: 18px; text-align: center"{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span></a>
+<details class="mnav" data-ca-menu><summary aria-label="Menu"><svg class="ic-m" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15171A" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><svg class="ic-x" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15171A" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"></path></svg></summary><nav aria-label="Mobile"><a href="/pages/shop">Shop</a><a href="/pages/why-crete-away">Why Crete-Away+</a><a href="/pages/how-it-works">How It Works</a><a href="/pages/applications">Applications</a><a href="/pages/trade-bulk-supply">Trade &amp; Bulk Supply</a><a href="/pages/how-it-works">SDS &amp; FAQs</a><a class="btn" href="/pages/book-onsite-demo">Book Onsite Demo</a></nav></details>
+</div>
+</div>
+</header>
 </div>
 
 {% schema %}
 {
-  "name": "CA header",
-  "class": "ca-section-header",
-  "enabled_on": { "groups": ["header"] },
-  "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave blank to use the logo in Theme settings > Logo." },
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
-    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop Now" },
-    { "type": "text", "id": "cta_link", "label": "Button link (URL or #section-id)", "default": "/products/crete-away-concrete-remover" }
-  ]
+  "name": "Header",
+  "settings": [],
+  "class": "ca-header-section",
+  "enabled_on": {
+    "groups": [
+      "header"
+    ]
+  }
 }
 {% endschema %}

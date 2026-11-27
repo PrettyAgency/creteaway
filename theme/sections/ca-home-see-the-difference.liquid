@@ -1,0 +1,49 @@
+<div class="cap">
+<section class="sec" style="background: #E7E4DD">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px,6cqi,88px)">
+<div style="flex: 1 1 360px; min-width: 0">
+<p class="eye" style="color: #B3202C; margin-bottom: 18px">Visual proof</p>
+<h2 class="dsp" style="font-size: clamp(38px,5cqi,72px)">See the difference for yourself.</h2>
+<p style="max-width: 30em; margin: 26px 0 14px; color: #3A4048">Drag the slider. Same mixer, same yard - before and after a Crete-Away+ foam, soak and rinse.</p>
+<p style="max-width: 30em; margin: 0 0 32px; color: #3A4048">Photos are one thing. Watching it lift the build-up off your own chutes is another.</p>
+<a class="btn" href="/pages/book-onsite-demo">Book Onsite Demo</a>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; max-width: 560px">
+<div class="ca-ba" data-ca-ba style="position: relative; aspect-ratio: 400 / 420; background: #15171A; overflow: hidden; --pos: 50%">
+<img loading="lazy" width="400" height="420" src="{{ 'concrete-mixer-drum-after-crete-away.jpg' | asset_url }}" alt="Concrete mixer after cleaning with Crete-Away+" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img loading="lazy" width="400" height="420" src="{{ 'concrete-mixer-drum-before-crete-away.jpg' | asset_url }}" alt="Concrete mixer coated in hardened concrete before cleaning" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 calc(100% - var(--pos)) 0 0)">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #fff; left: var(--pos)"></div>
+<span class="eye" style="position: absolute; left: 14px; top: 14px; background: #15171A; color: #fff; padding: 6px 10px; font-size: 13px">Before</span>
+<span class="eye" style="position: absolute; right: 14px; top: 14px; background: #B3202C; color: #fff; padding: 6px 10px; font-size: 13px">After</span>
+</div>
+<label style="color: #3A4048; margin-top: 14px">Drag to compare before and after
+<input type="range" min="0" max="100" value="50" data-ca-ba-range style="min-height: 44px; padding: 0; border: 0; background: transparent; accent-color: #B3202C">
+</label>
+</div>
+</div>
+</section><section id="how" class="sec" style="background: #F3F1EC">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: clamp(32px,4cqi,56px)">
+<div><p class="eye" style="color: #B3202C; margin-bottom: 18px">How it works</p><h2 class="dsp" style="font-size: clamp(38px,5cqi,72px)">Spray on. Soak. Rinse off.</h2></div>
+<p style="max-width: 26em; margin: 0; color: #3A4048">No scrubbing down with acid, no specialist kit. Apply neat or diluted, following the manufacturer's instructions.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(20px,2.4cqi,32px)">
+<div><img loading="lazy" width="880" height="1100" src="{{ 'concrete-remover-foam-applied-to-hardened-concrete.jpg' | asset_url }}" alt="Foam lance applying Crete-Away+ foam to hardened concrete on steel" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><div style="display: flex; gap: 18px; margin-top: 22px"><span class="dsp" style="font-size: 64px; color: #B3202C">1</span><div><h3 class="dsp" style="font-size: 32px; margin: 4px 0 8px">Apply</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Spray or brush Crete-Away+ onto the hardened concrete. The foam clings, even on vertical surfaces.</p></div></div></div>
+<div><img loading="lazy" width="640" height="480" src="{{ 'crete-away-foam-on-concrete-build-up.jpg' | asset_url }}" alt="Crete-Away+ foam working on hardened concrete build-up" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><div style="display: flex; gap: 18px; margin-top: 22px"><span class="dsp" style="font-size: 64px; color: #B3202C">2</span><div><h3 class="dsp" style="font-size: 32px; margin: 4px 0 8px">Allow it to work</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Leave for approximately 10-20 minutes, depending on the build-up and the manufacturer's instructions.</p></div></div></div>
+<div><img loading="lazy" width="880" height="1100" src="{{ 'rinsing-clean-agitator-truck-chute.jpg' | asset_url }}" alt="Operator rinsing a clean steel agitator chute" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 40%; display: block"><div style="display: flex; gap: 18px; margin-top: 22px"><span class="dsp" style="font-size: 64px; color: #B3202C">3</span><div><h3 class="dsp" style="font-size: 32px; margin: 4px 0 8px">Rinse</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Rinse or wipe away the loosened residue. That is the whole process.</p></div></div></div>
+</div>
+</div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Home: See-The-Difference",
+  "settings": [],
+  "enabled_on": {
+    "templates": [
+      "index"
+    ]
+  }
+}
+{% endschema %}

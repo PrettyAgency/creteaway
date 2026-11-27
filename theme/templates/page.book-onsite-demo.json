@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "demo-page-header": {
+      "type": "ca-demo-demo-page-header",
+      "settings": {}
+    },
+    "demo-booking": {
+      "type": "ca-demo-demo-booking",
+      "settings": {}
+    }
+  },
+  "order": [
+    "demo-page-header",
+    "demo-booking"
+  ]
+}
