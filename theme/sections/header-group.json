@@ -1,0 +1,26 @@
+{
+  "name": "t:sections.header.name",
+  "type": "header",
+  "sections": {
+    "announcement": {
+      "type": "ca-announcement",
+      "settings": {
+        "text": "Produced for the Australian concrete industry",
+        "link_label": "Trade & bulk supply from 200 L to 20,000 L+",
+        "link": "/pages/trade-bulk-supply"
+      }
+    },
+    "header": {
+      "type": "ca-header",
+      "settings": {
+        "menu": "main-menu",
+        "cta_label": "Shop Now",
+        "cta_link": "/products/crete-away-concrete-remover"
+      }
+    }
+  },
+  "order": [
+    "announcement",
+    "header"
+  ]
+}

@@ -1,0 +1,101 @@
+{%- comment -%}
+  Hero. The small red line is the page H1 (keyword-led: "Crete-Away+ premium concrete remover").
+  The large question is a styled paragraph, so the H1 carries the search term the page should rank for.
+{%- endcomment -%}
+<div class="ca">
+  <section
+    {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+    class="ca-sec ca-hero ca-bg-white"
+    aria-label="{{ section.settings.h1 | strip_html | escape }}"
+  >
+    <div class="ca-wrap">
+      <div class="ca-hero__grid">
+        <div class="ca-hero__copy">
+          {%- if section.settings.use_h1 -%}
+            <h1 class="ca-eye">{{ section.settings.h1 }}</h1>
+          {%- else -%}
+            <p class="ca-eye">{{ section.settings.h1 }}</p>
+          {%- endif -%}
+          <p class="ca-dsp ca-h-xl ca-hero__headline">{{ section.settings.headline }}</p>
+          {%- if section.settings.lead != blank -%}
+            <p class="ca-lead">{{ section.settings.lead }}</p>
+          {%- endif -%}
+          <div class="ca-btn-row">
+            {%- if section.settings.btn1_label != blank -%}
+              <a class="ca-btn" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>
+            {%- endif -%}
+            {%- if section.settings.btn2_label != blank -%}
+              <a class="ca-btn ca-btn--ink" href="{{ section.settings.btn2_link }}">{{ section.settings.btn2_label }}</a>
+            {%- endif -%}
+          </div>
+        </div>
+        <div class="ca-hero__media">
+          {%- render 'ca-image',
+            image: section.settings.image,
+            alt: section.settings.image_alt,
+            sizes: '(min-width: 990px) 55vw, 100vw',
+            eager: true,
+            placeholder: 'lifestyle-1'
+          -%}
+        </div>
+      </div>
+      {%- if section.blocks.size > 0 -%}
+        <ul class="ca-proof-row" role="list" style="list-style: none; padding: 0; margin-left: 0;">
+          {%- for block in section.blocks -%}
+            <li {{ block.shopify_attributes }} style="padding: 18px 18px 0 0;">
+              <div class="ca-dsp">{{ block.settings.title }}</div>
+              <div class="ca-small">{{ block.settings.text }}</div>
+            </li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+<style>
+  .ca-hero__headline em, .ca-hero__headline strong { color: var(--ca-red); font-style: normal; }
+</style>
+
+{% schema %}
+{
+  "name": "CA hero",
+  "class": "ca-section-hero",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for #links)", "default": "top" },
+    { "type": "checkbox", "id": "use_h1", "label": "Use the small red line as the page H1", "default": true, "info": "Keep on for the home page. Each page should have exactly one H1." },
+    { "type": "text", "id": "h1", "label": "Small red line (H1)", "default": "Crete-Away+ premium concrete remover" },
+    { "type": "inline_richtext", "id": "headline", "label": "Large headline", "info": "Italic text shows in red.", "default": "How much are <em>hydrochloric acid cleaners</em> really costing <em>your business?</em>" },
+    { "type": "text", "id": "lead", "label": "Intro text", "default": "Meet Crete-Away+. A premium concrete removal system that helps protect your fleet, your people and your bottom line." },
+    { "type": "text", "id": "btn1_label", "label": "Primary button label", "default": "Shop Crete-Away+" },
+    { "type": "text", "id": "btn1_link", "label": "Primary button link", "default": "#shop" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button label", "default": "Book a Demo" },
+    { "type": "text", "id": "btn2_link", "label": "Secondary button link", "default": "#demo" },
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Operator applying Crete-Away+ concrete remover foam to the chute of a concrete agitator truck" }
+  ],
+  "blocks": [
+    {
+      "type": "proof",
+      "name": "Proof point",
+      "limit": 4,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "No hydrochloric acid" },
+        { "type": "text", "id": "text", "label": "Text", "default": "Non-HCl alternative" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "CA hero",
+      "blocks": [
+        { "type": "proof", "settings": { "title": "No hydrochloric acid", "text": "Non-HCl alternative" } },
+        { "type": "proof", "settings": { "title": "Clings as foam", "text": "Holds on vertical surfaces" } },
+        { "type": "proof", "settings": { "title": "Low fume", "text": "Low-corrosive formula" } },
+        { "type": "proof", "settings": { "title": "Biodegradable", "text": "Non-flammable" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

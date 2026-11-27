@@ -1,0 +1,37 @@
+{%- doc -%}
+  Inline stroke icons for Crete-Away+ sections.
+
+  @param {string} icon - shield, people, leaf, cart, menu, close
+  @param {number} [size] - pixel size, default 24
+  @param {string} [class] - extra class
+
+  @example
+  {% render 'ca-icon', icon: 'shield', size: 44 %}
+{%- enddoc -%}
+{%- assign s = size | default: 24 -%}
+<svg
+  class="{{ class }}"
+  aria-hidden="true"
+  focusable="false"
+  width="{{ s }}"
+  height="{{ s }}"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="{% if s > 30 %}1.4{% else %}1.8{% endif %}"
+>
+  {%- case icon -%}
+    {%- when 'shield' -%}
+      <path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6L12 3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>
+    {%- when 'people' -%}
+      <path d="M4 15a8 8 0 0116 0"/><path d="M2.5 15h19v2.5h-19z"/><path d="M10 7.3V11M14 7.3V11"/>
+    {%- when 'leaf' -%}
+      <path d="M5 19C5 10 10 5 20 4c0 10-4.5 15-13 15"/><path d="M5 20c2-5 5-8 9-10"/>
+    {%- when 'cart' -%}
+      <path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"/><circle cx="9.5" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/>
+    {%- when 'menu' -%}
+      <path d="M3 6h18M3 12h18M3 18h18"/>
+    {%- when 'close' -%}
+      <path d="M5 5l14 14M19 5L5 19"/>
+  {%- endcase -%}
+</svg>

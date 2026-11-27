@@ -1,0 +1,29 @@
+{%- comment -%}
+  Inner-page header: gives every page exactly one H1 (the page title, or an override)
+  and renders the page's own body content from the Shopify page editor.
+{%- endcomment -%}
+<div class="ca">
+  <section class="ca-sec ca-bg-white" style="padding-bottom: clamp(32px, 4vw, 56px);">
+    <div class="ca-wrap">
+      {%- if section.settings.eyebrow != blank -%}<p class="ca-eye">{{ section.settings.eyebrow }}</p>{%- endif -%}
+      <h1 class="ca-dsp ca-h-l" style="max-width: 18em;">{{ section.settings.heading | default: page.title }}</h1>
+      {%- if section.settings.show_content and page.content != blank -%}
+        <div class="ca-body ca-rte" style="max-width: 46em; font-size: 18px;">{{ page.content }}</div>
+      {%- endif -%}
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "CA page header",
+  "class": "ca-section-page-header",
+  "enabled_on": { "templates": ["page"] },
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Small heading" },
+    { "type": "text", "id": "heading", "label": "H1 override", "info": "Leave blank to use the page title." },
+    { "type": "checkbox", "id": "show_content", "label": "Show the page's content from the page editor", "default": true }
+  ],
+  "presets": [{ "name": "CA page header" }]
+}
+{% endschema %}

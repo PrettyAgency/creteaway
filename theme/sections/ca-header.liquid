@@ -1,0 +1,77 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign logo = section.settings.logo | default: settings.logo
+-%}
+<div class="ca">
+  <header class="ca-header">
+    <div class="ca-wrap ca-header__bar">
+      <a class="ca-header__logo" href="{{ routes.root_url }}">
+        {%- if logo != blank -%}
+          {{
+            logo
+            | image_url: width: 480
+            | image_tag:
+              widths: '160, 240, 320, 480',
+              sizes: '200px',
+              alt: shop.name,
+              loading: 'eager',
+              style: 'height: 34px; width: auto;'
+          }}
+        {%- else -%}
+          <span class="ca-dsp" style="font-size: 30px; color: var(--ca-ink);">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+
+      <nav class="ca-header__nav" aria-label="Main">
+        {%- for link in menu.links -%}
+          <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+        {%- endfor -%}
+      </nav>
+
+      <div class="ca-header__actions">
+        {%- if section.settings.cta_label != blank -%}
+          <a class="ca-btn ca-header__cta" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+        {%- endif -%}
+        <a
+          class="ca-icon-btn"
+          href="{{ routes.cart_url }}"
+          data-ca-cart-link
+          aria-label="Cart, {{ cart.item_count }} {% if cart.item_count == 1 %}item{% else %}items{% endif %}"
+        >
+          {%- render 'ca-icon', icon: 'cart' -%}
+          <span class="ca-cart-count" data-ca-cart-count{% if cart.item_count < 1 %} hidden{% endif %}>
+            {{- cart.item_count -}}
+          </span>
+        </a>
+        <details class="ca-menu" data-ca-menu>
+          <summary class="ca-icon-btn" aria-label="Menu">
+            {%- render 'ca-icon', icon: 'menu', size: 26, class: 'ca-ic-open' -%}
+            {%- render 'ca-icon', icon: 'close', size: 26, class: 'ca-ic-close' -%}
+          </summary>
+          <nav class="ca-menu__panel" aria-label="Mobile">
+            {%- for link in menu.links -%}
+              <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title }}</a>
+            {%- endfor -%}
+            {%- if section.settings.cta_label != blank -%}
+              <a class="ca-btn" href="{{ section.settings.cta_link }}">{{ section.settings.cta_label }}</a>
+            {%- endif -%}
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+</div>
+
+{% schema %}
+{
+  "name": "CA header",
+  "class": "ca-section-header",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo", "info": "Leave blank to use the logo in Theme settings > Logo." },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" },
+    { "type": "text", "id": "cta_label", "label": "Button label", "default": "Shop Now" },
+    { "type": "text", "id": "cta_link", "label": "Button link (URL or #section-id)", "default": "/products/crete-away-concrete-remover" }
+  ]
+}
+{% endschema %}

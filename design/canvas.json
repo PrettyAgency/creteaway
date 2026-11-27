@@ -1,0 +1,127 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "expand": "fill",
+      "h": 8000,
+      "is_interactive": true,
+      "title": "Homepage - desktop",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Mobile.dc.html": {
+      "h": 8000,
+      "is_interactive": true,
+      "title": "Homepage - mobile",
+      "w": 390,
+      "x": 1520,
+      "y": 0
+    },
+    "Palettes.dc.html": {
+      "h": 1360,
+      "title": "Palette options",
+      "w": 1440,
+      "x": 1990,
+      "y": 0
+    },
+    "Shop.dc.html": {
+      "expand": "fill",
+      "h": 2400,
+      "is_interactive": true,
+      "title": "Shop - all products",
+      "w": 1440,
+      "x": 3510,
+      "y": 0
+    },
+    "Demo.dc.html": {
+      "expand": "fill",
+      "h": 2000,
+      "is_interactive": true,
+      "title": "Book Onsite Demo",
+      "w": 1440,
+      "x": 5030,
+      "y": 0
+    },
+    "Why.dc.html": {
+      "expand": "fill",
+      "h": 5100,
+      "is_interactive": true,
+      "title": "Why Crete-Away+",
+      "w": 1440,
+      "x": 6550,
+      "y": 0
+    },
+    "HowItWorks.dc.html": {
+      "expand": "fill",
+      "h": 4300,
+      "is_interactive": true,
+      "title": "How It Works",
+      "w": 1440,
+      "x": 8070,
+      "y": 0
+    },
+    "Applications.dc.html": {
+      "expand": "fill",
+      "h": 3640,
+      "is_interactive": true,
+      "title": "Applications",
+      "w": 1440,
+      "x": 9590,
+      "y": 0
+    },
+    "TradeBulk.dc.html": {
+      "expand": "fill",
+      "h": 4020,
+      "is_interactive": true,
+      "title": "Trade & Bulk Supply",
+      "w": 1440,
+      "x": 11110,
+      "y": 0
+    },
+    "Product.dc.html": {
+      "expand": "fill",
+      "h": 3300,
+      "is_interactive": true,
+      "title": "Product page - Crete-Away+",
+      "w": 1440,
+      "x": 12630,
+      "y": 0
+    },
+    "Enquire.dc.html": {
+      "expand": "fill",
+      "h": 1700,
+      "is_interactive": true,
+      "title": "Enquire",
+      "w": 1440,
+      "x": 14150,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-11-25T03:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "file": "Main.dc.html",
+    "view": "focused"
+  },
+  "notes": {},
+  "order": [
+    "Main.dc.html",
+    "Mobile.dc.html",
+    "Palettes.dc.html",
+    "Shop.dc.html",
+    "Demo.dc.html",
+    "Why.dc.html",
+    "HowItWorks.dc.html",
+    "Applications.dc.html",
+    "TradeBulk.dc.html",
+    "Product.dc.html",
+    "Enquire.dc.html"
+  ],
+  "pages": [],
+  "title": "Crete-Away+ Website Design"
+}

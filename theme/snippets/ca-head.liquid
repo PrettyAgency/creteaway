@@ -1,0 +1,23 @@
+{%- doc -%}
+  Crete-Away+ head includes: brand fonts, stylesheet, script and site-wide structured data.
+  Render once in layout/theme.liquid, directly before </head>.
+
+  @example
+  {% render 'ca-head' %}
+{%- enddoc -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap"
+>
+{{ 'crete-away.css' | asset_url | stylesheet_tag }}
+<style>
+  :root {
+    --font-heading-family: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+    --font-heading-weight: 700;
+    --font-body-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  }
+</style>
+<script src="{{ 'crete-away.js' | asset_url }}" defer="defer"></script>
+{% render 'ca-schema' %}

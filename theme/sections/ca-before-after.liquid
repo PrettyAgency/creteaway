@@ -1,0 +1,58 @@
+<div class="ca">
+  <section
+    {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+    class="ca-sec ca-bg-sand"
+  >
+    <div class="ca-wrap ca-ba" data-ca-ba>
+      <div class="ca-ba__copy">
+        {%- if section.settings.eyebrow != blank -%}<p class="ca-eye">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="ca-dsp ca-h-l">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="ca-body ca-rte" style="margin-bottom: 32px;">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.settings.btn_label != blank -%}
+          <a class="ca-btn" href="{{ section.settings.btn_link }}">{{ section.settings.btn_label }}</a>
+        {%- endif -%}
+      </div>
+      <div class="ca-ba__media">
+        <div class="ca-ba__frame">
+          {%- render 'ca-image', image: section.settings.after, alt: section.settings.after_alt, sizes: '(min-width: 990px) 560px, 100vw', placeholder: 'lifestyle-1' -%}
+          {%- render 'ca-image', image: section.settings.before, alt: section.settings.before_alt, sizes: '(min-width: 990px) 560px, 100vw', class: 'ca-ba__before', placeholder: 'lifestyle-2' -%}
+          <div class="ca-ba__line" aria-hidden="true"></div>
+          <span class="ca-ba__tag ca-ba__tag--before">{{ section.settings.before_label }}</span>
+          <span class="ca-ba__tag ca-ba__tag--after">{{ section.settings.after_label }}</span>
+        </div>
+        <label>
+          {{ section.settings.slider_label }}
+          <input type="range" min="0" max="100" value="50">
+        </label>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .ca-ba__frame > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .ca-ba__frame > .ca-ba__before { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+</style>
+
+{% schema %}
+{
+  "name": "CA before / after",
+  "class": "ca-section-before-after",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for #links)", "default": "proof" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Visual proof" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "See the difference for yourself." },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Drag the slider. Same mixer, same yard - before and after a Crete-Away+ foam, soak and rinse.</p><p>Photos are one thing. Watching it lift the build-up off your own chutes is another.</p>" },
+    { "type": "text", "id": "btn_label", "label": "Button label", "default": "Book an On-Site Demonstration" },
+    { "type": "text", "id": "btn_link", "label": "Button link", "default": "#demo" },
+    { "type": "image_picker", "id": "before", "label": "Before image" },
+    { "type": "text", "id": "before_alt", "label": "Before alt text", "default": "Concrete mixer coated in hardened concrete before cleaning" },
+    { "type": "image_picker", "id": "after", "label": "After image", "info": "Use the same crop and framing as the before image." },
+    { "type": "text", "id": "after_alt", "label": "After alt text", "default": "The same concrete mixer after cleaning with Crete-Away+ concrete remover" },
+    { "type": "text", "id": "before_label", "label": "Before label", "default": "Before" },
+    { "type": "text", "id": "after_label", "label": "After label", "default": "After" },
+    { "type": "text", "id": "slider_label", "label": "Slider label", "default": "Drag to compare before and after" }
+  ],
+  "presets": [{ "name": "CA before / after" }]
+}
+{% endschema %}

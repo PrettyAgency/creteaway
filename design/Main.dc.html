@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Crete-Away+ homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B3202C}a:hover{color:#8E1721}
+.sec{padding:clamp(56px,8cqi,116px) clamp(20px,5cqi,80px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dsp{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0}
+.eye{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:15px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid #B3202C;background:#B3202C;color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:#8E1721;border-color:#8E1721;color:#fff;transform:translateY(-1px)}
+.btn.gho{background:transparent;border-color:#F3F1EC;color:#F3F1EC}.btn.gho:hover{background:#F3F1EC;color:#15171A}
+.btn.ink{background:transparent;border-color:#15171A;color:#15171A}.btn.ink:hover{background:#15171A;color:#F3F1EC}
+.hero{background-image:linear-gradient(90deg,#FFFFFF 0%,rgba(255,255,255,.95) 40%,rgba(255,255,255,.35) 74%,rgba(255,255,255,0) 100%),url(/_blob/89b2ae6e15b3792530955247f2e369bf);background-size:cover;background-position:right center}
+.navl{gap:clamp(18px,2.1cqi,30px)!important}.navl a{color:#15171A;text-decoration:none;font-size:15px;font-weight:500;padding:14px 2px;white-space:nowrap}.navl a:hover{color:#B3202C}
+.slot{background:#E7E4DD;border:1px dashed #5B6B7A;color:#3A4048;display:flex;align-items:flex-end;padding:18px;box-sizing:border-box;font-size:13px;line-height:1.4}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(21,23,26,.14)}
+details{border-top:1px solid #C9C5BB}summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}summary::after{content:'+';font-family:'Barlow Condensed',sans-serif;font-size:28px;line-height:.8;color:#B3202C}details[open] summary::after{content:'\2013'}
+input,select,textarea{font:inherit;min-height:50px;padding:0 14px;border:1px solid #B9B4A8;background:#F7F6F2;color:#15171A;box-sizing:border-box;width:100%}label{font-size:13px;color:#3A4048;display:flex;flex-direction:column;gap:6px}
+.mbar{display:none}.mnav{display:none;position:static;border:0}.mnav summary{width:44px;height:44px;padding:0;align-items:center;justify-content:center}.mnav summary::after{content:none}.mnav summary::-webkit-details-marker{display:none}.mnav .ic-x{display:none}.mnav[open] .ic-x{display:block}.mnav[open] .ic-m{display:none}.mnav nav{position:absolute;left:0;right:0;top:100%;background:#FFFFFF;border-top:1px solid #DAD6CC;border-bottom:1px solid #DAD6CC;box-shadow:0 18px 30px rgba(21,23,26,.12);padding:8px clamp(20px,5cqi,80px) 20px;display:flex;flex-direction:column}.mnav nav a{color:#15171A;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:20px;padding:14px 0;border-bottom:1px solid #EEEAE2}.mnav nav a.btn{color:#fff;border-bottom:2px solid #B3202C;margin-top:16px}
+@container (max-width:1180px){.navl a{font-size:14px}}@container (max-width:1024px){.navl{display:none!important}.mnav{display:block}}.hhead .hw{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px);animation:hwIn 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*150ms + 1200ms)}@keyframes hwIn{to{opacity:1;transform:none;filter:none}}@media (prefers-reduced-motion:reduce){.hhead .hw{animation:none;opacity:1;transform:none;filter:none}}@container (max-width:749px){.annrot{font-size:13px}}@container (max-width:520px){.herobtns{gap:8px!important}.herobtns .btn{font-size:15px;padding:0 12px!important;letter-spacing:.04em}}.annrot{display:grid;height:1.5em;overflow:hidden;line-height:1.5em}.annrot>*{grid-area:1/1;justify-self:center;white-space:nowrap;opacity:0;visibility:hidden;animation:annc 10s infinite}.annrot>*:nth-child(2){animation-delay:5s}@keyframes annc{0%{opacity:0;visibility:visible;transform:translateY(100%)}6%,44%{opacity:1;visibility:visible;transform:none}50%{opacity:0;visibility:hidden;transform:translateY(-100%)}100%{opacity:0;visibility:hidden}}@media (prefers-reduced-motion:reduce){.annrot>*{animation:none}.annrot>*:first-child{opacity:1;visibility:visible}}@container (max-width:520px){.navcta{display:none!important}}@container (max-width:860px){.mbar{display:flex}.hero{background-image:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.9) 60%,rgba(255,255,255,.72) 100%),url(/_blob/89b2ae6e15b3792530955247f2e369bf)}}
+</style>
+</helmet>
+<div style="container-type: inline-size; font-family: Inter, system-ui, sans-serif; color: #15171A; background: #F3F1EC; font-size: 17px; line-height: 1.6">
+
+<!-- announcement -->
+<div style="background: #B3202C; color: #fff; font-size: 14px; padding: 9px clamp(20px,5cqi,80px); display: flex; justify-content: center; text-align: center"><div class="annrot" aria-live="off"><span>Produced for the Australian concrete industry</span><a class="annlink" href="TradeBulk.dc.html" style="color: rgb(255, 255, 255); font-weight: 600">Trade &amp; bulk supply from 200 L to 20,000 L+</a></div></div>
+
+<!-- nav -->
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #DAD6CC; padding: 0 clamp(20px,5cqi,80px)">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px">
+<a href="Main.dc.html" aria-label="Crete-Away+ home" style="display: flex"><img src="/_blob/2b8b2c8aea9f07bc1f20c6d1b99119e1" alt="Crete-Away+" style="height: 34px; width: auto"></a>
+<nav class="navl" aria-label="Main" style="display: flex; gap: 30px">
+<a href="Why.dc.html">Why Crete-Away+</a><a href="HowItWorks.dc.html">How It Works</a><a href="Applications.dc.html">Applications</a><a href="Demo.dc.html">Book Onsite Demo</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 14px">
+<a class="btn navcta" href="Shop.dc.html" style="min-height: 44px; font-size: 17px; padding: 0 20px">Shop</a>
+<a href="Shop.dc.html" aria-label="Cart, 0 items" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #15171A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg></a>
+<details class="mnav"><summary aria-label="Menu"><svg class="ic-m" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15171A" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><svg class="ic-x" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15171A" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"></path></svg></summary><nav aria-label="Mobile"><a href="Shop.dc.html">Shop</a><a href="Why.dc.html">Why Crete-Away+</a><a href="HowItWorks.dc.html">How It Works</a><a href="Applications.dc.html">Applications</a><a href="TradeBulk.dc.html">Trade &amp; Bulk Supply</a><a href="HowItWorks.dc.html">SDS &amp; FAQs</a><a class="btn" href="Demo.dc.html">Book Onsite Demo</a></nav></details>
+</div>
+</div>
+</header>
+
+<!-- hero -->
+
+
+<!-- problem -->
+
+
+<!-- logos -->
+<section id="top" class="sec" style="background: #FFFFFF; color: #15171A; padding-top: clamp(64px,9cqi,132px); padding-bottom: clamp(48px,6cqi,88px)">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(28px,4cqi,64px)">
+<div style="flex: 1 1 460px; min-width: 0">
+<h1 class="eye" style="color: #B3202C; margin-bottom: 22px">Crete-Away+ premium concrete remover</h1>
+<p class="dsp hhead" style="font-size: clamp(40px,5.2cqi,78px)"><span class="hw" style="--i:0">How</span> <span class="hw" style="--i:1">much</span> <span class="hw" style="--i:2">are</span> <span class="hred" style="color: #B3202C; --d:6"><span class="hw" style="--i:3">hydrochloric</span> <span class="hw" style="--i:4">acid</span> <span class="hw" style="--i:5">cleaners</span></span> <span class="hw" style="--i:6">really</span> <span class="hw" style="--i:7">costing</span> <span class="hred" style="color: #B3202C; --d:10"><span class="hw" style="--i:8">your</span> <span class="hw" style="--i:9">business?</span></span></p>
+<p style="font-size: clamp(18px,1.7cqi,22px); max-width: 34em; margin: 30px 0 36px; color: #3A4048">Meet Crete-Away+. A premium concrete removal system that helps protect your fleet, your people and your bottom line.</p>
+<div class="herobtns" style="display: flex; flex-wrap: nowrap; gap: 12px">
+<a class="btn" href="Shop.dc.html" style="white-space: nowrap; padding: 0 22px">Shop Crete-Away+</a>
+<a class="btn ink" href="Demo.dc.html" style="white-space: nowrap; padding: 0 22px">Book Onsite Demo</a>
+</div>
+</div>
+<img src="/_blob/9404c084f6a7cd571c8336c64583b3b0" alt="Operator applying Crete-Away+ foam to the chute of a concrete agitator truck" style="flex: 1.15 1 440px; min-width: 0; width: 100%; aspect-ratio: 5 / 4; object-fit: cover; object-position: right center; display: block">
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0; margin-top: clamp(48px,6cqi,92px); border-top: 1px solid rgba(21,23,26,.2); max-width: 1080px">
+<div style="padding: 18px 18px 0 0"><div class="dsp" style="font-size: 26px; white-space: nowrap">No hydrochloric acid</div><div style="font-size: 14px; color: #3A4048">Non-HCl alternative</div></div>
+<div style="padding: 18px 18px 0 0"><div class="dsp" style="font-size: 26px">Clings as foam</div><div style="font-size: 14px; color: #3A4048">Holds on vertical surfaces</div></div>
+<div style="padding: 18px 18px 0 0"><div class="dsp" style="font-size: 26px">Low fume</div><div style="font-size: 14px; color: #3A4048">Low-corrosive formula</div></div>
+<div style="padding: 18px 0 0 0"><div class="dsp" style="font-size: 26px">Biodegradable</div><div style="font-size: 14px; color: #3A4048">Non-flammable</div></div>
+</div>
+
+</div>
+</section><section style="background: #F3F1EC; padding: 30px clamp(20px,5cqi,80px)">
+<div class="wrap" style="display: flex; flex-direction: column; gap: 22px">
+<p class="eye" style="color: #5B6B7A; font-size: 14px; text-align: center">Used by leading materials producers</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px 40px; opacity: .85">
+<img src="/_blob/b5704c761ce40bc5a72cffe6aa389d8c" alt="Holcim" style="filter: invert(1); height: 26px">
+<img src="/_blob/91a6655511130bc6cd30b6db79e368e1" alt="Heidelberg Materials" style="filter: invert(1); height: 36px">
+<img src="/_blob/7c6caeeaa208001f1aa409fabc2d133c" alt="Tarmac" style="filter: invert(1); height: 40px">
+<img src="/_blob/6c8641749202779618a8cbe92d8283cb" alt="Breedon" style="filter: invert(1); height: 42px">
+<img src="/_blob/aca889fd702fa6fe4c188ff63222a5ea" alt="Anglo American" style="filter: invert(1); height: 32px">
+<img src="/_blob/bdc0ada235d01d7357ec9bc51744404e" alt="Tata Steel" style="filter: invert(1); height: 40px">
+</div>
+</div>
+</section>
+
+<!-- shop -->
+<section id="shop" class="sec" style="background: #E7E4DD; padding-top: clamp(48px,6cqi,88px); padding-bottom: clamp(48px,6cqi,88px)">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: clamp(24px,3cqi,40px)">
+<div><p class="eye" style="color: #B3202C; margin-bottom: 14px">Buy online</p><h2 class="dsp" style="font-size: clamp(36px,4.4cqi,60px)">Shop Crete-Away+</h2></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: clamp(16px,2cqi,24px)">
+<div class="card" style="background: #fff; display: flex; flex-direction: column">
+<div style="height: 240px; background: #fff; border-bottom: 1px solid #E7E4DD; display: flex; align-items: flex-end; justify-content: center; padding: 56px 24px 16px; box-sizing: border-box; overflow: hidden"><img src="/_blob/b43a30a2b17a688780ee83493403191e" alt="Crete-Away+ 5 litre container" style="display: block; height: 100%; width: 100%; object-fit: contain; object-position: center bottom"></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1"><h3 class="dsp" style="font-size: 25px; white-space: nowrap"><a href="Product.dc.html" style="color: inherit; text-decoration: none">Crete-Away+ 5 L</a></h3><p style="margin: 0; font-size: 15px; color: #3A4048">Trial size for tools, small plant and first-time users.</p><p class="dsp" style="font-size: 28px; margin: 8px 0 14px">$89 <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 13px; text-transform: none; color: #3A4048">inc. GST</span></p>
+<div style="display: flex; gap: 10px; margin-top: auto"><div role="group" aria-label="Quantity, 5 L" style="display: flex; align-items: center; border: 1px solid #C9C5BB"><button type="button" aria-label="Decrease quantity" onClick="{{q5Dec}}" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{q5}}</span><button type="button" aria-label="Increase quantity" onClick="{{q5Inc}}" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">+</button></div><button type="button" class="btn" style="flex: 1; padding: 0 12px; cursor: pointer">Add to Cart</button></div>
+<span style="font-size: 14px; margin-top: 8px; color: #3A4048">Ships Australia-wide</span>
+</div>
+</div>
+<div class="card" style="background: #fff; display: flex; flex-direction: column; outline: 2px solid #15171A">
+<div style="position: relative; height: 240px; background: #fff; border-bottom: 1px solid #E7E4DD; display: flex; align-items: flex-end; justify-content: center; padding: 20px 24px 16px; box-sizing: border-box; overflow: hidden"><span class="eye" style="position: absolute; left: 12px; top: 12px; background: #15171A; color: #fff; padding: 6px 10px; font-size: 13px">Most popular</span><img src="/_blob/b43a30a2b17a688780ee83493403191e" alt="Crete-Away+ 20 litre container" style="display: block; height: 100%; width: 100%; object-fit: contain; object-position: center bottom"></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1"><h3 class="dsp" style="font-size: 25px; white-space: nowrap"><a href="Product.dc.html" style="color: inherit; text-decoration: none">Crete-Away+ 20 L</a></h3><p style="margin: 0; font-size: 15px; color: #3A4048">The workhorse size for owner-drivers &amp; small fleets.</p><p class="dsp" style="font-size: 28px; margin: 8px 0 14px">$325 <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 13px; text-transform: none; color: #3A4048">inc. GST</span></p>
+<div style="display: flex; gap: 10px; margin-top: auto"><div role="group" aria-label="Quantity, 20 L" style="display: flex; align-items: center; border: 1px solid #C9C5BB"><button type="button" aria-label="Decrease quantity" onClick="{{q20Dec}}" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{q20}}</span><button type="button" aria-label="Increase quantity" onClick="{{q20Inc}}" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">+</button></div><button type="button" class="btn" style="flex: 1; padding: 0 12px; cursor: pointer">Add to Cart</button></div>
+<span style="font-size: 14px; margin-top: 8px; color: #3A4048">Ships Australia-wide</span>
+</div>
+</div>
+<div class="card" style="background: #fff; display: flex; flex-direction: column">
+<div style="height: 240px; background: #fff; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #E7E4DD; overflow: hidden"><img src="/_blob/bf357fa9f425ed5d705a4905d54ea67d" alt="Crete-Away+ concrete remover, 200 litre drum" style="display: block; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1"><h3 class="dsp" style="font-size: 25px; white-space: nowrap"><a href="Product.dc.html" style="color: inherit; text-decoration: none">Crete-Away+ 200 L</a></h3><p style="margin: 0; font-size: 15px; color: #3A4048">Drum supply for depots and batching plants.</p><p class="dsp" style="font-size: 28px; margin: 8px 0 14px">$1,500 <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 13px; text-transform: none; color: #3A4048">inc. GST + freight</span></p>
+<div style="display: flex; gap: 10px; margin-top: auto"><div role="group" aria-label="Quantity, 200 L" style="display: flex; align-items: center; border: 1px solid #C9C5BB"><button type="button" aria-label="Decrease quantity" onClick="{{q200Dec}}" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{q200}}</span><button type="button" aria-label="Increase quantity" onClick="{{q200Inc}}" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">+</button></div><button type="button" class="btn" style="flex: 1; padding: 0 12px; cursor: pointer">Add to Cart</button></div>
+<a href="TradeBulk.dc.html" style="font-size: 14px; margin-top: 8px">Or get a delivered quote</a>
+</div>
+</div>
+<div class="card" style="background: #fff; display: flex; flex-direction: column">
+<div style="height: 240px; background: #fff; display: flex; align-items: center; justify-content: center; border-bottom: 1px solid #E7E4DD; overflow: hidden"><img src="/_blob/bf357fa9f425ed5d705a4905d54ea67d" alt="Crete-Away+ 1,000 litre IBC" style="display: block; width: 100%; height: 100%; object-fit: contain"></div>
+<div style="padding: 20px; display: flex; flex-direction: column; gap: 6px; flex: 1"><h3 class="dsp" style="font-size: 25px; white-space: nowrap"><a href="Product.dc.html" style="color: inherit; text-decoration: none">Crete-Away+ 1,000 L</a></h3><p style="margin: 0; font-size: 15px; color: #3A4048">IBC supply for fleets and high-volume washdown bays.</p><p class="dsp" style="font-size: 28px; margin: 8px 0 14px">$3,900 <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 13px; text-transform: none; color: #3A4048">inc. GST + freight</span></p>
+<div style="display: flex; gap: 10px; margin-top: auto"><div role="group" aria-label="Quantity, 1,000 L" style="display: flex; align-items: center; border: 1px solid #C9C5BB"><button type="button" aria-label="Decrease quantity" onClick="{{q1000Dec}}" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">−</button><span aria-live="polite" style="min-width: 28px; text-align: center; font-weight: 600">{{q1000}}</span><button type="button" aria-label="Increase quantity" onClick="{{q1000Inc}}" style="width: 40px; height: 50px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">+</button></div><button type="button" class="btn" style="flex: 1; padding: 0 12px; cursor: pointer">Add to Cart</button></div>
+<a href="TradeBulk.dc.html" style="font-size: 14px; margin-top: 8px">Or get a delivered quote</a>
+</div>
+</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: clamp(16px,2cqi,24px); margin-top: 20px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: #fff; padding: 20px 24px">
+<div style="flex: 1 1 220px"><h3 class="dsp" style="font-size: 26px">Foam Applicator Pump</h3><p style="margin: 4px 0 0; font-size: 15px; color: #3A4048">Pump-up foam sprayer that keeps Crete-Away+ on the concrete and stretches each litre further. [PRICE]</p></div>
+<a class="btn ink" href="Shop.dc.html">View Applicator</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; background: #fff; padding: 20px 24px">
+<div style="flex: 1 1 220px; display: flex; gap: 16px; align-items: center"><svg aria-hidden="true" width="44" height="52" viewBox="0 0 44 52" style="flex: none"><path d="M2 2h28l12 12v36H2z" fill="#F3F1EC" stroke="#15171A" stroke-width="2" stroke-linejoin="round"/><path d="M30 2v12h12" fill="none" stroke="#15171A" stroke-width="2" stroke-linejoin="round"/><rect x="0" y="30" width="30" height="14" fill="#B3202C"/><text x="15" y="40.5" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="10" fill="#fff" letter-spacing=".5">PDF</text></svg><div><h3 class="dsp" style="font-size: 26px">Safety Data Sheet (SDS)</h3><p style="margin: 4px 0 0; font-size: 15px; color: #3A4048">Handling, storage, PPE and first aid information. [SDS PDF TO COME]</p></div></div>
+<a class="btn gho" href="HowItWorks.dc.html" style="color: #15171A; border-color: #15171A">Download SDS</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- old way -->
+<section class="sec" style="background: #F3F1EC">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px,5cqi,80px)">
+<div style="flex: 1 1 380px; min-width: 0">
+
+<h2 class="dsp" style="font-size: clamp(38px,5cqi,72px)">The real cost goes far beyond the price per litre.</h2>
+<div style="height: 30px"></div>
+<img src="/_blob/1d3b2d3aa79464b0d8b68b36279f5da1" alt="Corroded agitator truck with rust, peeling paint and hardened concrete build-up" style="width: 100%; max-width: 460px; aspect-ratio: 4 / 5; object-fit: cover; display: block">
+</div>
+<div style="flex: 1.2 1 440px; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0; align-content: start; border-top: 2px solid #15171A">
+<div style="padding: 26px 24px 30px 0; border-bottom: 1px solid #C9C5BB"><div class="dsp" style="font-size: 20px; color: #5B6B7A">01</div><h3 class="dsp" style="font-size: 30px; margin: 8px 0 10px">Corrosion &amp; chemical damage</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Acid does not stop at the concrete. It keeps working on steel, seals and fittings.</p></div>
+<div style="padding: 26px 24px 30px 0; border-bottom: 1px solid #C9C5BB"><div class="dsp" style="font-size: 20px; color: #5B6B7A">02</div><h3 class="dsp" style="font-size: 30px; margin: 8px 0 10px">Repainting &amp; refurbishment</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Stripped paintwork means trucks back in the paint bay well before their time.</p></div>
+<div style="padding: 26px 24px 30px 0; border-bottom: 1px solid #C9C5BB"><div class="dsp" style="font-size: 20px; color: #5B6B7A">03</div><h3 class="dsp" style="font-size: 30px; margin: 8px 0 10px">Maintenance &amp; repairs</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Corroded components fail sooner and cost more to keep on the road.</p></div>
+<div style="padding: 26px 24px 30px 0; border-bottom: 1px solid #C9C5BB"><div class="dsp" style="font-size: 20px; color: #5B6B7A">04</div><h3 class="dsp" style="font-size: 30px; margin: 8px 0 10px">Fleet downtime</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Every day a truck is off the road for repairs is a day it is not delivering.</p></div>
+<div style="padding: 26px 24px 30px 0; border-bottom: 1px solid #C9C5BB"><div class="dsp" style="font-size: 20px; color: #5B6B7A">05</div><h3 class="dsp" style="font-size: 30px; margin: 8px 0 10px">Worker exposure &amp; injury risk</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Fumes and splashes put the people doing the washdown directly in harm's way.</p></div>
+<div style="padding: 26px 24px 30px 0; border-bottom: 1px solid #C9C5BB"><div class="dsp" style="font-size: 20px; color: #5B6B7A">06</div><h3 class="dsp" style="font-size: 30px; margin: 8px 0 10px">Environmental &amp; compliance</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Corrosive runoff has to be contained, managed and accounted for.</p></div>
+</div>
+</div>
+</section>
+
+<!-- introduce -->
+<section id="why" class="sec" style="background: #FFFFFF; color: #15171A">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px,6cqi,96px)">
+<div style="flex: 0 1 380px; min-width: 240px; background: transparent; padding: 0; display: flex; justify-content: center">
+<img src="/_blob/b43a30a2b17a688780ee83493403191e" alt="Crete-Away+ Premium Concrete Remover 20 litre container" style="width: 100%; max-width: 360px; height: auto; filter: drop-shadow(0 24px 28px rgba(21,23,26,.22))">
+</div>
+<div style="flex: 1 1 460px; min-width: 0">
+<p class="eye" style="color: #B3202C; margin-bottom: 18px">The better alternative</p>
+<h2 class="dsp" style="font-size: clamp(38px,5cqi,72px)">A smarter way to clean. <span style="color: #B3202C">A better way to protect.</span></h2>
+<p style="max-width: 34em; margin: 26px 0 34px; color: #3A4048">Crete-Away+ breaks down the cement structure in hardened concrete, so the residue simply rinses or wipes away. It is applied as a dense foam that stays where you put it - and it does the job without hydrochloric acid.</p>
+<div style="border-top: 1px solid #C9C5BB">
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding: 12px 0; font-size: 13px; color: #5B6B7A; text-transform: uppercase; letter-spacing: .08em"><span></span><span>Hydrochloric acid</span><span style="color: #15171A">Crete-Away+</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #C9C5BB; font-size: 16px"><span style="color: #5B6B7A">On equipment</span><span style="color: #3A4048">Corrosive to metal and paint</span><span style="font-weight: 600">Low-corrosive formula</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #C9C5BB; font-size: 16px"><span style="color: #5B6B7A">In the air</span><span style="color: #3A4048">Harsh fumes</span><span style="font-weight: 600">Low fume</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #C9C5BB; font-size: 16px"><span style="color: #5B6B7A">Application</span><span style="color: #3A4048">Liquid that runs off</span><span style="font-weight: 600">Foam that clings</span></div>
+<div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid #C9C5BB; border-bottom: 1px solid #C9C5BB; font-size: 16px"><span style="color: #5B6B7A">After the wash</span><span style="color: #3A4048">Corrosive runoff</span><span style="font-weight: 600">Biodegradable</span></div>
+</div>
+<p style="font-size: 13px; color: #5B6B7A; margin: 16px 0 0">Contains no muriatic, hydrochloric, hydrofluoric, sulfuric or phosphoric acid.</p>
+</div>
+</div>
+</section>
+
+<!-- benefits -->
+<section class="sec" style="background: #FFFFFF; color: #15171A; padding-top: 0">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2px; background: #C9C5BB; border: 2px solid #C9C5BB">
+<div style="background: #F3F1EC; padding: clamp(28px,3.4cqi,48px)">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B3202C" stroke-width="1.4"><path d="M12 3l7.5 3v5.5c0 4.6-3.1 8-7.5 9.5-4.4-1.5-7.5-4.9-7.5-9.5V6L12 3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"></path></svg>
+<h3 class="dsp" style="font-size: 38px; margin: 22px 0 18px">Protecting your <span style="color: #B3202C">assets</span></h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: #3A4048; font-size: 16px"><li>Reduces corrosion and chemical attack</li><li>Helps extend equipment life</li><li>Less repainting and refurbishment</li><li>Better fleet presentation</li></ul>
+</div>
+<div style="background: #F3F1EC; padding: clamp(28px,3.4cqi,48px)">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B3202C" stroke-width="1.4"><path d="M4 15a8 8 0 0116 0"></path><path d="M2.5 15h19v2.5h-19z"></path><path d="M10 7.3V11M14 7.3V11"></path></svg>
+<h3 class="dsp" style="font-size: 38px; margin: 22px 0 18px">Protecting your <span style="color: #B3202C">people</span></h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: #3A4048; font-size: 16px"><li>Low-corrosive formula</li><li>Very low fumes</li><li>Safer handling than conventional hydrochloric acid cleaners</li><li>Supports a safer workplace</li></ul>
+</div>
+<div style="background: #F3F1EC; padding: clamp(28px,3.4cqi,48px)">
+<svg aria-hidden="true" width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B3202C" stroke-width="1.4"><path d="M5 19C5 10 10 5 20 4c0 10-4.5 15-13 15"></path><path d="M5 20c2-5 5-8 9-10"></path></svg>
+<h3 class="dsp" style="font-size: 38px; margin: 22px 0 18px">Protecting the <span style="color: #B3202C">environment</span></h3>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; color: #3A4048; font-size: 16px"><li>Biodegradable formula</li><li>Reduced corrosive runoff</li><li>Supports environmental compliance</li><li>Contributes to ESG objectives</li></ul>
+</div>
+</div>
+</section>
+
+<!-- proof -->
+
+
+<!-- how it works -->
+<section class="sec" style="background: #E7E4DD">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px,6cqi,88px)">
+<div style="flex: 1 1 360px; min-width: 0">
+<p class="eye" style="color: #B3202C; margin-bottom: 18px">Visual proof</p>
+<h2 class="dsp" style="font-size: clamp(38px,5cqi,72px)">See the difference for yourself.</h2>
+<p style="max-width: 30em; margin: 26px 0 14px; color: #3A4048">Drag the slider. Same mixer, same yard - before and after a Crete-Away+ foam, soak and rinse.</p>
+<p style="max-width: 30em; margin: 0 0 32px; color: #3A4048">Photos are one thing. Watching it lift the build-up off your own chutes is another.</p>
+<a class="btn" href="Demo.dc.html">Book an On-Site Demonstration</a>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; max-width: 560px">
+<div style="position: relative; aspect-ratio: 400 / 420; background: #15171A; overflow: hidden">
+<img src="/_blob/8c7d235d4600b2c43ac647ac0ae3329a" alt="Concrete mixer after cleaning with Crete-Away+" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img src="/_blob/682cb18ad39ca309f0b0d76d560e6b63" alt="Concrete mixer coated in hardened concrete before cleaning" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: {{clip}}">
+<div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1px; background: #fff; left: {{left}}"></div>
+<span class="eye" style="position: absolute; left: 14px; top: 14px; background: #15171A; color: #fff; padding: 6px 10px; font-size: 13px">Before</span>
+<span class="eye" style="position: absolute; right: 14px; top: 14px; background: #B3202C; color: #fff; padding: 6px 10px; font-size: 13px">After</span>
+</div>
+<label style="color: #3A4048; margin-top: 14px">Drag to compare before and after
+<input type="range" min="0" max="100" value="{{pos}}" onChange="{{onSlide}}" style="min-height: 44px; padding: 0; border: 0; background: transparent; accent-color: #B3202C">
+</label>
+</div>
+</div>
+</section><section id="how" class="sec" style="background: #F3F1EC">
+<div class="wrap">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; margin-bottom: clamp(32px,4cqi,56px)">
+<div><p class="eye" style="color: #B3202C; margin-bottom: 18px">How it works</p><h2 class="dsp" style="font-size: clamp(38px,5cqi,72px)">Spray on. Soak. Rinse off.</h2></div>
+<p style="max-width: 26em; margin: 0; color: #3A4048">No scrubbing down with acid, no specialist kit. Apply neat or diluted, following the manufacturer's instructions.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(20px,2.4cqi,32px)">
+<div><img src="/_blob/6cefdc85fc5526adb41811b43911ab3f" alt="Foam lance applying Crete-Away+ foam to hardened concrete on steel" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><div style="display: flex; gap: 18px; margin-top: 22px"><span class="dsp" style="font-size: 64px; color: #B3202C">1</span><div><h3 class="dsp" style="font-size: 32px; margin: 4px 0 8px">Apply</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Spray or brush Crete-Away+ onto the hardened concrete. The foam clings, even on vertical surfaces.</p></div></div></div>
+<div><img src="/_blob/27c2f62783443850f199acf20897a372" alt="Crete-Away+ foam working on hardened concrete build-up" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block"><div style="display: flex; gap: 18px; margin-top: 22px"><span class="dsp" style="font-size: 64px; color: #B3202C">2</span><div><h3 class="dsp" style="font-size: 32px; margin: 4px 0 8px">Allow it to work</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Leave for approximately 10-20 minutes, depending on the build-up and the manufacturer's instructions.</p></div></div></div>
+<div><img src="/_blob/2f7531465d7d5cc486e0e8dc7dc82fd9" alt="Operator rinsing a clean steel agitator chute" style="width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: center 40%; display: block"><div style="display: flex; gap: 18px; margin-top: 22px"><span class="dsp" style="font-size: 64px; color: #B3202C">3</span><div><h3 class="dsp" style="font-size: 32px; margin: 4px 0 8px">Rinse</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Rinse or wipe away the loosened residue. That is the whole process.</p></div></div></div>
+</div>
+</div>
+</section>
+
+<!-- applications -->
+<section id="applications" class="sec" style="background: #F3F1EC; padding-top: 0">
+<div class="wrap" style="border-top: 2px solid #15171A; padding-top: 34px; display: flex; flex-wrap: wrap; gap: 24px clamp(32px,5cqi,80px)">
+<h2 class="dsp" style="font-size: 34px; flex: 0 1 300px">Built for concrete equipment</h2>
+<div style="flex: 1 1 480px; min-width: 0">
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<span style="border: 1px solid #15171A; padding: 9px 16px; font-size: 15px">Agitator &amp; mixer trucks</span><span style="border: 1px solid #15171A; padding: 9px 16px; font-size: 15px">Chutes, hoppers &amp; frames</span><span style="border: 1px solid #15171A; padding: 9px 16px; font-size: 15px">Concrete pumps</span><span style="border: 1px solid #15171A; padding: 9px 16px; font-size: 15px">Batching plants</span><span style="border: 1px solid #15171A; padding: 9px 16px; font-size: 15px">Formwork &amp; moulds</span><span style="border: 1px solid #15171A; padding: 9px 16px; font-size: 15px">Screeds, vibrators &amp; augers</span><span style="border: 1px solid #15171A; padding: 9px 16px; font-size: 15px">Saws, shovels &amp; finishing tools</span>
+</div>
+<p style="font-size: 15px; color: #3A4048; margin: 20px 0 0">Suitable for steel, aluminium, wood, plastic, rubber, fibreglass, glass and painted surfaces when used as directed. <a href="Applications.dc.html">See all applications</a></p>
+</div>
+</div>
+</section>
+
+<!-- cost panel -->
+<section class="sec" style="background: #DADCDD">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px,5cqi,80px)">
+<div style="flex: 1 1 360px; min-width: 0">
+<p class="eye" style="color: #B3202C; margin-bottom: 18px">Look beyond price per litre</p>
+<h2 class="dsp" style="font-size: clamp(38px,5cqi,72px)">The real cost is in the damage.</h2>
+<p style="max-width: 30em; margin: 26px 0 0; color: #2B3036">Crete-Away+ is a premium product designed to lower the total cost of ownership through reduced maintenance, longer asset life, improved safety and lower environmental risk.</p>
+<a class="btn ink" href="Demo.dc.html" style="margin-top: 30px">Talk it through with us</a>
+</div>
+<div style="flex: 1.1 1 440px; min-width: 0; background: #FFFFFF; color: #15171A; padding: clamp(22px,3cqi,40px); font-variant-numeric: tabular-nums">
+<div style="display: flex; justify-content: space-between; font-family: 'Barlow Condensed', sans-serif; text-transform: uppercase; letter-spacing: .14em; font-size: 14px; color: #5B6B7A; padding-bottom: 14px">
+<span>Your acid cleaning ledger</span><span>Annual cost</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #C9C5BB"><span>How much is corrosion costing you?</span><span class="dsp" style="font-size: 24px; color: #B3202C">$ ?</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #C9C5BB"><span>How often are trucks repainted?</span><span class="dsp" style="font-size: 24px; color: #B3202C">$ ?</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #C9C5BB"><span>What does downtime cost your business?</span><span class="dsp" style="font-size: 24px; color: #B3202C">$ ?</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #C9C5BB"><span>What about maintenance and repairs?</span><span class="dsp" style="font-size: 24px; color: #B3202C">$ ?</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 16px 0; border-top: 1px solid #C9C5BB"><span>What's the cost of a chemical injury?</span><span class="dsp" style="font-size: 24px; color: #B3202C">$ ?</span></div>
+<div style="display: flex; justify-content: space-between; gap: 16px; padding: 18px 0 4px; border-top: 2px solid #F3F1EC; font-weight: 600"><span>How much could be saved over the life of your assets?</span><span class="dsp" style="font-size: 24px">= ?</span></div>
+</div>
+</div>
+</section>
+
+<!-- bulk -->
+<section id="bulk" class="sec" style="background: #B3202C; color: #fff; padding-top: clamp(48px,6cqi,84px); padding-bottom: clamp(48px,6cqi,84px)">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px 60px">
+<div style="flex: 1 1 520px; min-width: 0">
+<h2 class="dsp" style="font-size: clamp(34px,4.4cqi,60px)">Need Crete-Away+ in commercial quantities?</h2>
+<p style="max-width: 36em; margin: 18px 0 0; font-size: 18px">Whether you're managing a single truck or an entire fleet, speak with us about tailored supply arrangements for your operation - 5,000 L, 10,000 L, 20,000 L or more.</p>
+</div>
+<a class="btn" href="Demo.dc.html" style="background: #15171A; border-color: #15171A">Enquire About Trade &amp; Bulk Supply</a>
+</div>
+</section>
+
+<!-- provenance -->
+<section class="sec" style="background: #FFFFFF; color: #15171A">
+<div class="wrap" style="display: flex; flex-wrap: wrap; align-items: center; gap: clamp(32px,6cqi,96px)">
+<div style="flex: 1 1 420px; min-width: 0">
+<p class="eye" style="color: #B3202C; margin-bottom: 18px">Provenance</p>
+<h2 class="dsp" style="font-size: clamp(38px,5cqi,72px)">Developed in the UK. Produced in Australia for the Australian market.</h2>
+</div>
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column">
+<div style="display: flex; gap: 22px; padding: 26px 0; border-top: 1px solid #C9C5BB"><svg role="img" aria-label="United Kingdom flag" width="68" height="34" viewBox="0 0 60 30" style="flex: 0 0 auto; margin-top: 4px; outline: 1px solid #C9C5BB"><clipPath id="ukf-s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="ukf-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"></path></clipPath><g clip-path="url(#ukf-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"></path><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#ukf-t)" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg><div><h3 class="dsp" style="font-size: 26px; margin: 0 0 6px">Established formulation</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Developed in the United Kingdom and in use across ready-mix, quarrying and plant operations.</p></div></div>
+<div style="display: flex; gap: 22px; padding: 26px 0; border-top: 1px solid #C9C5BB; border-bottom: 1px solid #C9C5BB"><svg role="img" aria-label="Australian flag" width="68" height="34" viewBox="0 0 120 60" style="flex: 0 0 auto; margin-top: 4px; outline: 1px solid #C9C5BB"><rect width="120" height="60" fill="#012169"></rect><svg x="0" y="0" width="60" height="30" viewBox="0 0 60 30"><clipPath id="auf-s"><path d="M0,0 v30 h60 v-30 z"></path></clipPath><clipPath id="auf-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"></path></clipPath><g clip-path="url(#auf-s)"><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"></path><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#auf-t)" stroke="#C8102E" stroke-width="4"></path><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"></path><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"></path></g></svg><g fill="#fff"><polygon points="30.00,36.00 31.74,41.40 37.04,39.39 33.90,44.11 38.77,47.00 33.13,47.49 33.90,53.11 30.00,49.00 26.10,53.11 26.87,47.49 21.23,47.00 26.10,44.11 22.96,39.39 28.26,41.40"></polygon><polygon points="90.00,45.80 90.81,48.32 93.28,47.38 91.82,49.58 94.09,50.93 91.46,51.16 91.82,53.78 90.00,51.87 88.18,53.78 88.54,51.16 85.91,50.93 88.18,49.58 86.72,47.38 89.19,48.32"></polygon><polygon points="75.00,23.30 75.81,25.82 78.28,24.88 76.82,27.08 79.09,28.43 76.46,28.66 76.82,31.28 75.00,29.37 73.18,31.28 73.54,28.66 70.91,28.43 73.18,27.08 71.72,24.88 74.19,25.82"></polygon><polygon points="90.00,4.30 90.81,6.82 93.28,5.88 91.82,8.08 94.09,9.43 91.46,9.66 91.82,12.28 90.00,10.37 88.18,12.28 88.54,9.66 85.91,9.43 88.18,8.08 86.72,5.88 89.19,6.82"></polygon><polygon points="101.00,18.80 101.81,21.32 104.28,20.38 102.82,22.58 105.09,23.93 102.46,24.16 102.82,26.78 101.00,24.87 99.18,26.78 99.54,24.16 96.91,23.93 99.18,22.58 97.72,20.38 100.19,21.32"></polygon><polygon points="95.50,30.40 96.11,32.16 97.97,32.20 96.49,33.32 97.03,35.10 95.50,34.04 93.97,35.10 94.51,33.32 93.03,32.20 94.89,32.16"></polygon></g></svg><div><h3 class="dsp" style="font-size: 26px; margin: 0 0 6px">Australian production</h3><p style="margin: 0; font-size: 16px; color: #3A4048">Manufactured under licence in Australia and supplied by Environmental Control Systems - local stock, local support.</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- demo -->
+<section id="demo" class="sec" style="background: #E7E4DD; color: #15171A">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px,6cqi,88px)">
+<div style="flex: 1 1 420px; min-width: 0">
+<p class="eye" style="color: #B3202C; margin-bottom: 18px">Onsite demonstrations</p>
+<h2 class="dsp" style="font-size: clamp(36px,4.3cqi,62px)">Don't just take our word for it. See it on your own equipment.</h2>
+<p style="max-width: 32em; margin: 26px 0 30px; color: #3A4048">Delmix Engineering can arrange an onsite demonstration, so you and your team can watch Crete-Away+ work on your own trucks and plant before you commit to a litre.</p>
+<img src="/_blob/513bbaa322b8e015b710131bbb4f71ad" alt="Product specialist demonstrating a foam sprayer on an agitator truck chute for a fleet manager" style="width: 100%; max-width: 560px; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin-bottom: 30px">
+<div style="border-left: 3px solid #B3202C; padding: 4px 0 4px 20px">
+<div class="dsp" style="font-size: 28px">James Yerbury</div>
+<div style="font-size: 15px; color: #3A4048">Delmix Engineering</div>
+<a href="tel:0434364677" class="dsp" style="font-size: 40px; color: #15171A; text-decoration: none; display: inline-block; margin-top: 8px">0434 364 677</a>
+</div>
+</div>
+<form style="flex: 1 1 400px; min-width: 0; background: #FFFFFF; padding: clamp(22px,3cqi,40px); display: flex; flex-direction: column; gap: 16px">
+<h3 class="dsp" style="font-size: 30px">Book Onsite Demo</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<label>Name<input type="text" name="name" autocomplete="name"></label>
+<label>Business name<input type="text" name="business" autocomplete="organization"></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label>Email<input type="email" name="email" autocomplete="email"></label>
+<label>Site postcode<input type="text" name="postcode" inputmode="numeric" autocomplete="postal-code"></label>
+<label>Preferred date<input type="date" name="preferred_date"></label>
+<label style="grid-column: 1 / -1">I'm also interested in<select name="interest"><option>Just the demonstration</option><option>200 L / 1,000 L delivery quote</option><option>Trade &amp; bulk supply (5,000 L+)</option></select></label>
+</div>
+<label style="flex: 1; display: flex; flex-direction: column">Anything else we should know? (optional)<textarea name="notes" rows="4" placeholder="e.g. fleet size, type of equipment, best time to visit" style="flex: 1; padding: 12px 14px; min-height: 110px; resize: vertical"></textarea></label>
+<button type="submit" class="btn" style="cursor: pointer">Request Demo</button>
+<p style="margin: 0; font-size: 13px; color: #5B6B7A">We will call to arrange a time that suits your site.</p>
+</form>
+</div>
+</section>
+
+<!-- faq -->
+<section id="faq" class="sec" style="background: #F3F1EC">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(28px,5cqi,80px)">
+<h2 class="dsp" style="font-size: clamp(38px,5cqi,72px); flex: 0 1 340px">Straight answers</h2>
+<div style="flex: 1 1 520px; min-width: 0; border-bottom: 1px solid #C9C5BB">
+<details open=""><summary>Does Crete-Away+ contain acid?</summary><p style="margin: 0 0 24px; color: #3A4048">It contains no muriatic, hydrochloric, hydrofluoric, sulfuric or phosphoric acid. It is a low-corrosive, low-fume alternative to conventional hydrochloric acid cleaners.</p></details>
+<details><summary>What surfaces can I use it on?</summary><p style="margin: 0 0 24px; color: #3A4048">Steel, aluminium, wood, plastic, rubber, fibreglass, glass and painted surfaces, when used in line with the manufacturer's instructions.</p></details>
+<details><summary>How do I apply it?</summary><p style="margin: 0 0 24px; color: #3A4048">Spray it on with a foam sprayer or brush it on, neat or diluted according to the manufacturer's instructions. Leave it for around 10-20 minutes depending on the build-up, then rinse or wipe away.</p></details>
+<details><summary>How are 200 L drums and 1,000 L IBCs delivered?</summary><p style="margin: 0 0 24px; color: #3A4048">By freight. Freight is calculated at checkout, or send us your delivery postcode and quantity and we will come back with a delivered price.</p></details>
+<details><summary>Where can I get the Safety Data Sheet?</summary><p style="margin: 0 0 24px; color: #3A4048">Download it from the Safety Data Sheet panel in the shop section, or ask us and we will send it through. [SDS PDF TO COME]</p></details>
+</div>
+</div>
+</section>
+
+<!-- final cta -->
+<section class="sec" style="background: #15171A; color: #F3F1EC; text-align: center">
+<div class="wrap">
+<h2 class="dsp" style="font-size: clamp(40px,6cqi,92px)">Protect your assets.<br>Protect your people.<br><span style="color: #EF4452">Protect the environment.</span></h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 40px">
+<a class="btn" href="Shop.dc.html">Shop Crete-Away+</a>
+<a class="btn gho" href="TradeBulk.dc.html">Enquire About Trade &amp; Bulk Supply</a>
+</div>
+</div>
+</section>
+
+<!-- footer -->
+<footer style="background: #0E1012; color: #C9CFD6; padding: 56px clamp(20px,5cqi,80px) 96px; font-size: 15px">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
+<div><img src="/_blob/7a88b602bee3623be15a8df5b6499146" alt="Crete-Away+" style="height: 30px; width: auto"><p style="margin: 16px 0 0; max-width: 22em">Premium concrete removal system. Supplied in Australia by Environmental Control Systems.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eye" style="color: #F3F1EC; font-size: 14px">Product</span><a href="Why.dc.html" style="color: #C9CFD6">Why Crete-Away+</a><a href="HowItWorks.dc.html" style="color: #C9CFD6">How It Works</a><a href="Applications.dc.html" style="color: #C9CFD6">Applications</a><a href="HowItWorks.dc.html" style="color: #C9CFD6">SDS &amp; technical data</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eye" style="color: #F3F1EC; font-size: 14px">Buy</span><a href="Shop.dc.html" style="color: #C9CFD6">5 L &amp; 20 L packs</a><a href="Shop.dc.html" style="color: #C9CFD6">200 L drums &amp; 1,000 L IBCs</a><a href="TradeBulk.dc.html" style="color: #C9CFD6">Trade &amp; bulk supply</a><a href="Shop.dc.html" style="color: #C9CFD6">Applicator pump</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eye" style="color: #F3F1EC; font-size: 14px">Contact</span><span>James Yerbury</span><a href="tel:0434364677" style="color: #F3F1EC; font-weight: 600">0434 364 677</a><a href="Demo.dc.html" style="color: #C9CFD6">Book Onsite Demo</a><a href="Enquire.dc.html" style="color: #C9CFD6">Enquire</a></div>
+</div>
+</footer>
+
+<!-- mobile sticky bar -->
+<div class="mbar" style="position: sticky; bottom: 0; z-index: 30; gap: 8px; padding: 10px 12px; background: #15171A; border-top: 1px solid #3A4048">
+<a class="btn" href="Shop.dc.html" style="flex: 1; min-height: 48px; padding: 0 10px; font-size: 17px">Shop</a>
+<a class="btn gho" href="Demo.dc.html" style="flex: 1.5; min-height: 48px; padding: 0 10px; font-size: 16px; white-space: nowrap">Book Onsite Demo</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":10600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const pos = (this.state && this.state.pos != null) ? this.state.pos : 50;
+    const qty = {};
+    ['q5', 'q20', 'q200', 'q1000'].forEach((k) => {
+      const v = (this.state && this.state[k]) ? this.state[k] : 1;
+      qty[k] = v;
+      qty[k + 'Dec'] = () => this.setState({ [k]: Math.max(1, v - 1) });
+      qty[k + 'Inc'] = () => this.setState({ [k]: v + 1 });
+    });
+    return {
+      ...qty,
+      pos: pos,
+      clip: 'inset(0 ' + (100 - pos) + '% 0 0)',
+      left: pos + '%',
+      onSlide: (e) => this.setState({ pos: Number(e.target.value) })
+    };
+  }
+}
+</script>
+</body>
+</html>

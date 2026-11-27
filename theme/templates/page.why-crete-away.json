@@ -1,0 +1,216 @@
+{
+  "sections": {
+    "header": {
+      "type": "ca-page-header",
+      "settings": {
+        "eyebrow": "Why Crete-Away+"
+      }
+    },
+    "problem": {
+      "type": "ca-problem",
+      "blocks": {
+        "cost-1": {
+          "type": "cost",
+          "settings": {
+            "title": "Corrosion & chemical damage",
+            "text": "Acid does not stop at the concrete. It keeps working on steel, seals and fittings."
+          }
+        },
+        "cost-2": {
+          "type": "cost",
+          "settings": {
+            "title": "Repainting & refurbishment",
+            "text": "Stripped paintwork means trucks back in the paint bay well before their time."
+          }
+        },
+        "cost-3": {
+          "type": "cost",
+          "settings": {
+            "title": "Maintenance & repairs",
+            "text": "Corroded components fail sooner and cost more to keep on the road."
+          }
+        },
+        "cost-4": {
+          "type": "cost",
+          "settings": {
+            "title": "Fleet downtime",
+            "text": "Every day a truck is off the road for repairs is a day it is not delivering."
+          }
+        },
+        "cost-5": {
+          "type": "cost",
+          "settings": {
+            "title": "Worker exposure & injury risk",
+            "text": "Fumes and splashes put the people doing the washdown directly in harm's way."
+          }
+        },
+        "cost-6": {
+          "type": "cost",
+          "settings": {
+            "title": "Environmental & compliance",
+            "text": "Corrosive runoff has to be contained, managed and accounted for."
+          }
+        }
+      },
+      "block_order": [
+        "cost-1",
+        "cost-2",
+        "cost-3",
+        "cost-4",
+        "cost-5",
+        "cost-6"
+      ],
+      "settings": {
+        "heading": "What acid cleaners really cost",
+        "image_alt": "Corroded concrete agitator truck with rust, peeling paint and hardened concrete build-up"
+      }
+    },
+    "intro": {
+      "type": "ca-introduce",
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "On equipment",
+            "them": "Corrosive to metal and paint",
+            "us": "Low-corrosive formula"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "In the air",
+            "them": "Harsh fumes",
+            "us": "Low fume"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Application",
+            "them": "Liquid that runs off",
+            "us": "Foam that clings"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "After the wash",
+            "them": "Corrosive runoff",
+            "us": "Biodegradable"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ],
+      "settings": {
+        "eyebrow": "The comparison",
+        "heading": "Hydrochloric acid vs <em>Crete-Away+</em>",
+        "col_them": "Hydrochloric acid",
+        "col_us": "Crete-Away+",
+        "footnote": "Contains no muriatic, hydrochloric, hydrofluoric, sulfuric or phosphoric acid."
+      }
+    },
+    "benefits": {
+      "type": "ca-benefits",
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Protect your <em>assets</em>",
+            "points": "Reduces corrosion and chemical attack\nHelps extend equipment life\nLess repainting and refurbishment\nBetter fleet presentation"
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "people",
+            "title": "Protect your <em>people</em>",
+            "points": "Low-corrosive formula\nVery low fumes\nSafer handling than conventional hydrochloric acid cleaners\nSupports a safer workplace"
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Protect the <em>environment</em>",
+            "points": "Biodegradable formula\nReduced corrosive runoff\nSupports environmental compliance\nContributes to ESG objectives"
+          }
+        }
+      },
+      "block_order": [
+        "benefit-1",
+        "benefit-2",
+        "benefit-3"
+      ],
+      "settings": {
+        "flush_top": true
+      }
+    },
+    "ledger": {
+      "type": "ca-cost-ledger",
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "How much is corrosion costing you?"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "How often are trucks repainted?"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "What does downtime cost your business?"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "What about maintenance and repairs?"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "What's the cost of a chemical injury?"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ],
+      "settings": {
+        "btn_link": "/pages/contact"
+      }
+    },
+    "bulk": {
+      "type": "ca-bulk-band",
+      "settings": {
+        "btn_link": "/pages/trade-bulk-supply",
+        "enquiry_type": ""
+      }
+    }
+  },
+  "order": [
+    "header",
+    "problem",
+    "intro",
+    "benefits",
+    "ledger",
+    "bulk"
+  ]
+}

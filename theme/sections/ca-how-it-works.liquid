@@ -1,0 +1,71 @@
+<div class="ca">
+  <section
+    {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+    class="ca-sec ca-bg-cream"
+  >
+    <div class="ca-wrap">
+      <div class="ca-head-row" style="margin-bottom: clamp(32px, 4vw, 56px);">
+        <div>
+          {%- if section.settings.eyebrow != blank -%}<p class="ca-eye">{{ section.settings.eyebrow }}</p>{%- endif -%}
+          <h2 class="ca-dsp ca-h-l">{{ section.settings.heading }}</h2>
+        </div>
+        {%- if section.settings.intro != blank -%}<p style="max-width: 26em;">{{ section.settings.intro }}</p>{%- endif -%}
+      </div>
+      <ol class="ca-steps" role="list" style="list-style: none; padding: 0; margin: 0;">
+        {%- for block in section.blocks -%}
+          <li {{ block.shopify_attributes }}>
+            {%- render 'ca-image',
+              image: block.settings.image,
+              alt: block.settings.image_alt,
+              sizes: '(min-width: 990px) 33vw, 100vw',
+              placeholder: 'lifestyle-1'
+            -%}
+            <div class="ca-step__row">
+              <span class="ca-dsp ca-step__num" aria-hidden="true">{{ forloop.index }}</span>
+              <div>
+                <h3 class="ca-dsp">{{ block.settings.title }}</h3>
+                <p>{{ block.settings.text }}</p>
+              </div>
+            </div>
+          </li>
+        {%- endfor -%}
+      </ol>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "CA how it works",
+  "class": "ca-section-how",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for #links)", "default": "how" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "How it works" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Spray on. Soak. Rinse off." },
+    { "type": "textarea", "id": "intro", "label": "Intro text", "default": "No scrubbing down with acid, no specialist kit. Apply neat or diluted, following the manufacturer's instructions." }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "image_alt", "label": "Image alt text" },
+        { "type": "text", "id": "title", "label": "Title", "default": "Apply" },
+        { "type": "textarea", "id": "text", "label": "Text" }
+      ]
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "CA how it works",
+      "blocks": [
+        { "type": "step", "settings": { "title": "Apply", "image_alt": "Foam lance applying Crete-Away+ concrete remover foam to hardened concrete on steel", "text": "Spray or brush Crete-Away+ onto the hardened concrete. The foam clings, even on vertical surfaces." } },
+        { "type": "step", "settings": { "title": "Allow it to work", "image_alt": "Crete-Away+ foam working into hardened concrete build-up", "text": "Leave for approximately 10-20 minutes, depending on the build-up and the manufacturer's instructions." } },
+        { "type": "step", "settings": { "title": "Rinse", "image_alt": "Operator rinsing a clean steel agitator truck chute", "text": "Rinse or wipe away the loosened residue. That is the whole process." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

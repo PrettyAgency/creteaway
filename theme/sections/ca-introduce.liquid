@@ -1,0 +1,90 @@
+<div class="ca">
+  <section
+    {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+    class="ca-sec ca-bg-white"
+  >
+    <div class="ca-wrap ca-intro">
+      <div class="ca-intro__pack">
+        {%- render 'ca-image',
+          image: section.settings.image,
+          alt: section.settings.image_alt,
+          sizes: '(min-width: 990px) 360px, 80vw',
+          placeholder: 'product-1'
+        -%}
+      </div>
+      <div class="ca-intro__copy">
+        {%- if section.settings.eyebrow != blank -%}<p class="ca-eye">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="ca-dsp ca-h-l ca-accent-em">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<div class="ca-body ca-rte" style="max-width: 34em;">{{ section.settings.text }}</div>{%- endif -%}
+        {%- if section.blocks.size > 0 -%}
+          <table class="ca-compare">
+            <caption class="visually-hidden">{{ section.settings.col_them }} compared with {{ section.settings.col_us }}</caption>
+            <thead>
+              <tr>
+                <td></td>
+                <th scope="col">{{ section.settings.col_them }}</th>
+                <th scope="col">{{ section.settings.col_us }}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {%- for block in section.blocks -%}
+                <tr {{ block.shopify_attributes }}>
+                  <th scope="row">{{ block.settings.label }}</th>
+                  <td>{{ block.settings.them }}</td>
+                  <td>{{ block.settings.us }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+        {%- endif -%}
+        {%- if section.settings.footnote != blank -%}<p class="ca-footnote">{{ section.settings.footnote }}</p>{%- endif -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .ca-accent-em em, .ca-accent-em strong { color: var(--ca-red); font-style: normal; }
+  .ca-compare thead td { border-top: 1px solid var(--ca-line); }
+</style>
+
+{% schema %}
+{
+  "name": "CA product intro",
+  "class": "ca-section-intro",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for #links)", "default": "why" },
+    { "type": "image_picker", "id": "image", "label": "Pack image (transparent PNG works best)" },
+    { "type": "text", "id": "image_alt", "label": "Image alt text", "default": "Crete-Away+ premium concrete remover, 20 litre container" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "The better alternative" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italic text shows in red.", "default": "A smarter way to clean. <em>A better way to protect.</em>" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p>Crete-Away+ is a concrete remover that breaks down the cement structure in hardened concrete, so the residue simply rinses or wipes away. It is applied as a dense foam that stays where you put it - and it does the job without hydrochloric acid.</p>" },
+    { "type": "text", "id": "col_them", "label": "Comparison column 1", "default": "Hydrochloric acid" },
+    { "type": "text", "id": "col_us", "label": "Comparison column 2", "default": "Crete-Away+" },
+    { "type": "text", "id": "footnote", "label": "Footnote", "default": "Contains no muriatic, hydrochloric, hydrofluoric, sulfuric or phosphoric acid." }
+  ],
+  "blocks": [
+    {
+      "type": "row",
+      "name": "Comparison row",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Row label", "default": "On equipment" },
+        { "type": "text", "id": "them", "label": "Hydrochloric acid", "default": "Corrosive to metal and paint" },
+        { "type": "text", "id": "us", "label": "Crete-Away+", "default": "Low-corrosive formula" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "CA product intro",
+      "blocks": [
+        { "type": "row", "settings": { "label": "On equipment", "them": "Corrosive to metal and paint", "us": "Low-corrosive formula" } },
+        { "type": "row", "settings": { "label": "In the air", "them": "Harsh fumes", "us": "Low fume" } },
+        { "type": "row", "settings": { "label": "Application", "them": "Liquid that runs off", "us": "Foam that clings" } },
+        { "type": "row", "settings": { "label": "After the wash", "them": "Corrosive runoff", "us": "Biodegradable" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,70 @@
+<div class="ca">
+  <section
+    {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+    class="ca-sec ca-bg-white"
+    {% if section.settings.flush_top %}style="padding-top: 0;"{% endif %}
+  >
+    <div class="ca-wrap">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ca-dsp ca-h-m" style="margin-bottom: 32px;">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      <div class="ca-benefits">
+        {%- for block in section.blocks -%}
+          <div {{ block.shopify_attributes }}>
+            <span class="ca-accent">{%- render 'ca-icon', icon: block.settings.icon, size: 44 -%}</span>
+            <h3 class="ca-dsp ca-accent-em">{{ block.settings.title }}</h3>
+            {%- assign points = block.settings.points | strip | newline_to_br | split: '<br />' -%}
+            <ul>
+              {%- for point in points -%}
+                {%- assign p = point | strip -%}
+                {%- if p != blank -%}<li>{{ p }}</li>{%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .ca-accent-em em, .ca-accent-em strong { color: var(--ca-red); font-style: normal; }
+</style>
+
+{% schema %}
+{
+  "name": "CA three benefits",
+  "class": "ca-section-benefits",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for #links)" },
+    { "type": "text", "id": "heading", "label": "Heading (optional)" },
+    { "type": "checkbox", "id": "flush_top", "label": "Remove top spacing (when following the product intro)", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [
+          { "value": "shield", "label": "Shield (assets)" },
+          { "value": "people", "label": "Hard hat (people)" },
+          { "value": "leaf", "label": "Leaf (environment)" }
+        ], "default": "shield" },
+        { "type": "inline_richtext", "id": "title", "label": "Title", "info": "Italic text shows in red.", "default": "Protect your <em>assets</em>" },
+        { "type": "textarea", "id": "points", "label": "Points (one per line)" }
+      ]
+    }
+  ],
+  "max_blocks": 3,
+  "presets": [
+    {
+      "name": "CA three benefits",
+      "blocks": [
+        { "type": "benefit", "settings": { "icon": "shield", "title": "Protect your <em>assets</em>", "points": "Reduces corrosion and chemical attack\nHelps extend equipment life\nLess repainting and refurbishment\nBetter fleet presentation" } },
+        { "type": "benefit", "settings": { "icon": "people", "title": "Protect your <em>people</em>", "points": "Low-corrosive formula\nVery low fumes\nSafer handling than conventional hydrochloric acid cleaners\nSupports a safer workplace" } },
+        { "type": "benefit", "settings": { "icon": "leaf", "title": "Protect the <em>environment</em>", "points": "Biodegradable formula\nReduced corrosive runoff\nSupports environmental compliance\nContributes to ESG objectives" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

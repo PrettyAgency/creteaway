@@ -1,0 +1,25 @@
+<div class="ca">
+  <nav class="ca-mbar" aria-label="Quick actions">
+    {%- if section.settings.btn1_label != blank -%}
+      <a class="ca-btn" href="{{ section.settings.btn1_link }}">{{ section.settings.btn1_label }}</a>
+    {%- endif -%}
+    {%- if section.settings.btn2_label != blank -%}
+      <a class="ca-btn ca-btn--ghost" href="{{ section.settings.btn2_link }}">{{ section.settings.btn2_label }}</a>
+    {%- endif -%}
+  </nav>
+</div>
+
+{% schema %}
+{
+  "name": "CA mobile action bar",
+  "class": "ca-section-mbar",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    { "type": "paragraph", "content": "Fixed bar along the bottom of the screen on phones and tablets." },
+    { "type": "text", "id": "btn1_label", "label": "Primary button label", "default": "Shop Now" },
+    { "type": "text", "id": "btn1_link", "label": "Primary button link", "default": "/products/crete-away-concrete-remover" },
+    { "type": "text", "id": "btn2_label", "label": "Secondary button label", "default": "Book a Demo" },
+    { "type": "text", "id": "btn2_link", "label": "Secondary button link", "default": "/pages/contact" }
+  ]
+}
+{% endschema %}

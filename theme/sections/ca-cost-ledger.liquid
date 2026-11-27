@@ -1,0 +1,74 @@
+<div class="ca">
+  <section
+    {% if section.settings.anchor != blank %}id="{{ section.settings.anchor }}"{% endif %}
+    class="ca-sec ca-bg-steel"
+  >
+    <div class="ca-wrap ca-split">
+      <div class="ca-split__a">
+        {%- if section.settings.eyebrow != blank -%}<p class="ca-eye">{{ section.settings.eyebrow }}</p>{%- endif -%}
+        <h2 class="ca-dsp ca-h-l">{{ section.settings.heading }}</h2>
+        {%- if section.settings.text != blank -%}<p class="ca-body" style="color: #2B3036;">{{ section.settings.text }}</p>{%- endif -%}
+        {%- if section.settings.btn_label != blank -%}
+          <a class="ca-btn ca-btn--ink" href="{{ section.settings.btn_link }}" style="margin-top: 30px;">{{ section.settings.btn_label }}</a>
+        {%- endif -%}
+      </div>
+      <div class="ca-split__b ca-ledger">
+        <div class="ca-ledger__head" aria-hidden="true">
+          <span>{{ section.settings.ledger_left }}</span><span>{{ section.settings.ledger_right }}</span>
+        </div>
+        <ul role="list" style="list-style: none; padding: 0; margin: 0;">
+          {%- for block in section.blocks -%}
+            <li class="ca-ledger__row" {{ block.shopify_attributes }}>
+              <span>{{ block.settings.question }}</span><span class="ca-dsp" aria-hidden="true">$ ?</span>
+            </li>
+          {%- endfor -%}
+          {%- if section.settings.total != blank -%}
+            <li class="ca-ledger__row ca-ledger__total">
+              <span>{{ section.settings.total }}</span><span class="ca-dsp" aria-hidden="true">= ?</span>
+            </li>
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+</div>
+
+{% schema %}
+{
+  "name": "CA cost ledger",
+  "class": "ca-section-ledger",
+  "settings": [
+    { "type": "text", "id": "anchor", "label": "Section ID (for #links)" },
+    { "type": "text", "id": "eyebrow", "label": "Small heading", "default": "Look beyond price per litre" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "The real cost is in the damage." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Crete-Away+ is a premium product designed to lower the total cost of ownership through reduced maintenance, longer asset life, improved safety and lower environmental risk." },
+    { "type": "text", "id": "btn_label", "label": "Button label", "default": "Talk it through with us" },
+    { "type": "text", "id": "btn_link", "label": "Button link", "default": "#demo" },
+    { "type": "text", "id": "ledger_left", "label": "Ledger heading (left)", "default": "Your acid cleaning ledger" },
+    { "type": "text", "id": "ledger_right", "label": "Ledger heading (right)", "default": "Annual cost" },
+    { "type": "text", "id": "total", "label": "Total line", "default": "How much could be saved over the life of your assets?" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How much is corrosion costing you?" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "CA cost ledger",
+      "blocks": [
+        { "type": "question", "settings": { "question": "How much is corrosion costing you?" } },
+        { "type": "question", "settings": { "question": "How often are trucks repainted?" } },
+        { "type": "question", "settings": { "question": "What does downtime cost your business?" } },
+        { "type": "question", "settings": { "question": "What about maintenance and repairs?" } },
+        { "type": "question", "settings": { "question": "What's the cost of a chemical injury?" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<title>Crete-Away+ book onsite demo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#B3202C}a:hover{color:#8E1721}
+.sec{padding:clamp(56px,8cqi,116px) clamp(20px,5cqi,80px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dsp{font-family:'Barlow Condensed',sans-serif;font-weight:700;text-transform:uppercase;line-height:.95;letter-spacing:.005em;margin:0}
+.eye{font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.16em;font-size:15px;margin:0}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;box-sizing:border-box;font-family:'Barlow Condensed',sans-serif;font-weight:600;font-size:19px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:2px solid #B3202C;background:#B3202C;color:#fff;transition:background .2s,transform .2s}
+.btn:hover{background:#8E1721;border-color:#8E1721;color:#fff;transform:translateY(-1px)}
+.btn.gho{background:transparent;border-color:#F3F1EC;color:#F3F1EC}.btn.gho:hover{background:#F3F1EC;color:#15171A}
+.btn.ink{background:transparent;border-color:#15171A;color:#15171A}.btn.ink:hover{background:#15171A;color:#F3F1EC}
+.hero{background-image:linear-gradient(90deg,#FFFFFF 0%,rgba(255,255,255,.95) 40%,rgba(255,255,255,.35) 74%,rgba(255,255,255,0) 100%),url(/_blob/89b2ae6e15b3792530955247f2e369bf);background-size:cover;background-position:right center}
+.navl{gap:clamp(18px,2.1cqi,30px)!important}.navl a{color:#15171A;text-decoration:none;font-size:15px;font-weight:500;padding:14px 2px;white-space:nowrap}.navl a:hover{color:#B3202C}
+.slot{background:#E7E4DD;border:1px dashed #5B6B7A;color:#3A4048;display:flex;align-items:flex-end;padding:18px;box-sizing:border-box;font-size:13px;line-height:1.4}
+.card{transition:transform .25s,box-shadow .25s}.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(21,23,26,.14)}
+details{border-top:1px solid #C9C5BB}summary{cursor:pointer;list-style:none;padding:22px 0;font-weight:600;font-size:18px;display:flex;justify-content:space-between;gap:16px}summary::after{content:'+';font-family:'Barlow Condensed',sans-serif;font-size:28px;line-height:.8;color:#B3202C}details[open] summary::after{content:'\2013'}
+input,select,textarea{font:inherit;min-height:50px;padding:0 14px;border:1px solid #B9B4A8;background:#F7F6F2;color:#15171A;box-sizing:border-box;width:100%}label{font-size:13px;color:#3A4048;display:flex;flex-direction:column;gap:6px}
+.mbar{display:none}.mnav{display:none;position:static;border:0}.mnav summary{width:44px;height:44px;padding:0;align-items:center;justify-content:center}.mnav summary::after{content:none}.mnav summary::-webkit-details-marker{display:none}.mnav .ic-x{display:none}.mnav[open] .ic-x{display:block}.mnav[open] .ic-m{display:none}.mnav nav{position:absolute;left:0;right:0;top:100%;background:#FFFFFF;border-top:1px solid #DAD6CC;border-bottom:1px solid #DAD6CC;box-shadow:0 18px 30px rgba(21,23,26,.12);padding:8px clamp(20px,5cqi,80px) 20px;display:flex;flex-direction:column}.mnav nav a{color:#15171A;text-decoration:none;font-family:'Barlow Condensed',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.06em;font-size:20px;padding:14px 0;border-bottom:1px solid #EEEAE2}.mnav nav a.btn{color:#fff;border-bottom:2px solid #B3202C;margin-top:16px}
+@container (max-width:1180px){.navl a{font-size:14px}}@container (max-width:1024px){.navl{display:none!important}.mnav{display:block}}.hhead .hw{display:inline-block;opacity:0;transform:translateY(.45em);filter:blur(6px);animation:hwIn 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*150ms + 1200ms)}@keyframes hwIn{to{opacity:1;transform:none;filter:none}}@media (prefers-reduced-motion:reduce){.hhead .hw{animation:none;opacity:1;transform:none;filter:none}}@container (max-width:749px){.annrot{font-size:13px}}@container (max-width:520px){.herobtns{gap:8px!important}.herobtns .btn{font-size:15px;padding:0 12px!important;letter-spacing:.04em}}.annrot{display:grid;height:1.5em;overflow:hidden;line-height:1.5em}.annrot>*{grid-area:1/1;justify-self:center;white-space:nowrap;opacity:0;visibility:hidden;animation:annc 10s infinite}.annrot>*:nth-child(2){animation-delay:5s}@keyframes annc{0%{opacity:0;visibility:visible;transform:translateY(100%)}6%,44%{opacity:1;visibility:visible;transform:none}50%{opacity:0;visibility:hidden;transform:translateY(-100%)}100%{opacity:0;visibility:hidden}}@media (prefers-reduced-motion:reduce){.annrot>*{animation:none}.annrot>*:first-child{opacity:1;visibility:visible}}@container (max-width:520px){.navcta{display:none!important}}@container (max-width:860px){.mbar{display:flex}.hero{background-image:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.9) 60%,rgba(255,255,255,.72) 100%),url(/_blob/89b2ae6e15b3792530955247f2e369bf)}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}.chips legend{font-size:13px;color:#3A4048;padding:0;margin-bottom:8px}.chip{position:relative;flex-direction:row;align-items:center;gap:0;font-size:14px;color:#15171A;border:1px solid #B9B4A8;background:#F7F6F2;min-height:44px;padding:0 14px;cursor:pointer}.chip input{position:absolute;opacity:0;width:1px;height:1px;min-height:0;padding:0}.chip:has(input:checked){background:#15171A;color:#fff;border-color:#15171A}.chip:has(input:focus-visible){outline:2px solid #B3202C;outline-offset:2px}.req{color:#B3202C}
+</style>
+</helmet>
+<div style="container-type: inline-size; font-family: Inter, system-ui, sans-serif; color: #15171A; background: #F3F1EC; font-size: 17px; line-height: 1.6">
+
+<!-- announcement -->
+<div style="background: #B3202C; color: #fff; font-size: 14px; padding: 9px clamp(20px,5cqi,80px); display: flex; justify-content: center; text-align: center"><div class="annrot" aria-live="off"><span>Produced for the Australian concrete industry</span><a class="annlink" href="TradeBulk.dc.html" style="color: rgb(255, 255, 255); font-weight: 600">Trade &amp; bulk supply from 200 L to 20,000 L+</a></div></div>
+
+<!-- nav -->
+<header style="position: sticky; top: 0; z-index: 20; background: #FFFFFF; border-bottom: 1px solid #DAD6CC; padding: 0 clamp(20px,5cqi,80px)">
+<div class="wrap" style="display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 76px">
+<a href="Main.dc.html" aria-label="Crete-Away+ home" style="display: flex"><img src="/_blob/2b8b2c8aea9f07bc1f20c6d1b99119e1" alt="Crete-Away+" style="height: 34px; width: auto"></a>
+<nav class="navl" aria-label="Main" style="display: flex; gap: 30px">
+<a href="Why.dc.html">Why Crete-Away+</a><a href="HowItWorks.dc.html">How It Works</a><a href="Applications.dc.html">Applications</a><a href="Demo.dc.html">Book Onsite Demo</a>
+</nav>
+<div style="display: flex; align-items: center; gap: 14px">
+<a class="btn navcta" href="Shop.dc.html" style="min-height: 44px; font-size: 17px; padding: 0 20px">Shop</a>
+<a href="Shop.dc.html" aria-label="Cart, 0 items" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: #15171A"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 4h2.5l2.2 11h10.6L20.5 7H7"></path><circle cx="9.5" cy="19" r="1.4"></circle><circle cx="17" cy="19" r="1.4"></circle></svg></a>
+<details class="mnav"><summary aria-label="Menu"><svg class="ic-m" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15171A" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"></path></svg><svg class="ic-x" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#15171A" stroke-width="1.8"><path d="M5 5l14 14M19 5L5 19"></path></svg></summary><nav aria-label="Mobile"><a href="Shop.dc.html">Shop</a><a href="Why.dc.html">Why Crete-Away+</a><a href="HowItWorks.dc.html">How It Works</a><a href="Applications.dc.html">Applications</a><a href="TradeBulk.dc.html">Trade &amp; Bulk Supply</a><a href="HowItWorks.dc.html">SDS &amp; FAQs</a><a class="btn" href="Demo.dc.html">Book Onsite Demo</a></nav></details>
+</div>
+</div>
+</header>
+
+
+<!-- demo page header -->
+<section style="background: #F3F1EC; padding: clamp(40px,5cqi,72px) clamp(20px,5cqi,80px) clamp(32px,4cqi,56px)">
+<div class="wrap">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5B6B7A; margin-bottom: 18px"><a href="Main.dc.html" style="color: #5B6B7A">Home</a> / <span style="color: #15171A">Book Onsite Demo</span></nav>
+<p class="eye" style="color: #B3202C; margin-bottom: 14px">Onsite demonstrations</p>
+<h1 class="dsp" style="font-size: clamp(44px,6cqi,88px)">Book an onsite demo</h1>
+<p style="max-width: 36em; margin: 20px 0 0; color: #3A4048; font-size: 18px">We bring Crete-Away+ and the applicator to your site and show it working on your own trucks and plant.</p>
+</div>
+</section>
+
+<!-- demo booking -->
+<section class="sec" style="background: #E7E4DD; padding-top: clamp(40px,5cqi,72px); padding-bottom: clamp(48px,6cqi,88px)">
+<div class="wrap" style="display: flex; flex-wrap: wrap; gap: clamp(32px,5cqi,72px); align-items: flex-start">
+
+<div style="flex: 1 1 320px; min-width: 0; max-width: 460px">
+<h2 class="dsp" style="font-size: clamp(30px,3.2cqi,42px)">How it works</h2>
+<ol style="list-style: none; margin: 24px 0 0; padding: 0; display: flex; flex-direction: column; gap: 22px">
+<li style="display: flex; gap: 16px"><span class="dsp" style="font-size: 30px; color: #B3202C; min-width: 36px">01</span><div><strong style="display: block; font-size: 18px">Tell us about your site</strong><span style="color: #3A4048; font-size: 15px">Fill in the form. It takes about two minutes.</span></div></li>
+<li style="display: flex; gap: 16px"><span class="dsp" style="font-size: 30px; color: #B3202C; min-width: 36px">02</span><div><strong style="display: block; font-size: 18px">We call to lock in a time</strong><span style="color: #3A4048; font-size: 15px">We confirm the date, site access and any induction requirements.</span></div></li>
+<li style="display: flex; gap: 16px"><span class="dsp" style="font-size: 30px; color: #B3202C; min-width: 36px">03</span><div><strong style="display: block; font-size: 18px">We demonstrate on your equipment</strong><span style="color: #3A4048; font-size: 15px">Foam on, soak, rinse off - on your chutes, drums and plant. Allow about 2 hours.</span></div></li>
+</ol>
+<div style="margin-top: 36px; background: #fff; padding: 20px 22px">
+<p class="eye" style="color: #5B6B7A; font-size: 13px; margin: 0 0 6px">For the demo, please have</p>
+<p style="margin: 0; font-size: 15px; color: #3A4048">Some equipment with hardened concrete build-up, a water supply or washdown bay for rinsing, and someone who can walk us through site safety.</p>
+</div>
+<div style="border-left: 3px solid #B3202C; padding: 4px 0 4px 20px; margin-top: 32px">
+<p style="margin: 0 0 4px; font-size: 14px; color: #5B6B7A">Prefer to talk?</p>
+<div class="dsp" style="font-size: 26px">James Yerbury</div>
+<div style="font-size: 15px; color: #3A4048">Delmix Engineering</div>
+<a href="tel:0434364677" class="dsp" style="font-size: 36px; color: #15171A; text-decoration: none; display: inline-block; margin-top: 6px">0434 364 677</a>
+</div>
+</div>
+
+<form style="flex: 1.4 1 480px; min-width: 0; background: #FFFFFF; padding: clamp(22px,3cqi,40px); display: flex; flex-direction: column; gap: 16px">
+<h3 class="dsp" style="font-size: 30px">Book Onsite Demo</h3>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px">
+<label>Name<input type="text" name="name" autocomplete="name"></label>
+<label>Business name<input type="text" name="business" autocomplete="organization"></label>
+<label>Phone<input type="tel" name="phone" autocomplete="tel"></label>
+<label>Email<input type="email" name="email" autocomplete="email"></label>
+<label>Site postcode<input type="text" name="postcode" inputmode="numeric" autocomplete="postal-code"></label>
+<label>Preferred date<input type="date" name="preferred_date"></label>
+<label style="grid-column: 1 / -1">I'm also interested in<select name="interest"><option>Just the demonstration</option><option>200 L / 1,000 L delivery quote</option><option>Trade &amp; bulk supply (5,000 L+)</option></select></label>
+</div>
+<label style="flex: 1; display: flex; flex-direction: column">Anything else we should know? (optional)<textarea name="notes" rows="4" placeholder="e.g. fleet size, type of equipment, best time to visit" style="flex: 1; padding: 12px 14px; min-height: 110px; resize: vertical"></textarea></label>
+<button type="submit" class="btn" style="cursor: pointer">Request Demo</button>
+<p style="margin: 0; font-size: 13px; color: #5B6B7A">We will call to arrange a time that suits your site.</p>
+</form>
+
+</div>
+</section>
+
+<!-- footer -->
+<footer style="background: #0E1012; color: #C9CFD6; padding: 56px clamp(20px,5cqi,80px) 96px; font-size: 15px">
+<div class="wrap" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 36px">
+<div><img src="/_blob/7a88b602bee3623be15a8df5b6499146" alt="Crete-Away+" style="height: 30px; width: auto"><p style="margin: 16px 0 0; max-width: 22em">Premium concrete removal system. Supplied in Australia by Environmental Control Systems.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eye" style="color: #F3F1EC; font-size: 14px">Product</span><a href="Why.dc.html" style="color: #C9CFD6">Why Crete-Away+</a><a href="HowItWorks.dc.html" style="color: #C9CFD6">How It Works</a><a href="Applications.dc.html" style="color: #C9CFD6">Applications</a><a href="HowItWorks.dc.html" style="color: #C9CFD6">SDS &amp; technical data</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eye" style="color: #F3F1EC; font-size: 14px">Buy</span><a href="Shop.dc.html" style="color: #C9CFD6">5 L &amp; 20 L packs</a><a href="Shop.dc.html" style="color: #C9CFD6">200 L drums &amp; 1,000 L IBCs</a><a href="TradeBulk.dc.html" style="color: #C9CFD6">Trade &amp; bulk supply</a><a href="Shop.dc.html" style="color: #C9CFD6">Applicator pump</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><span class="eye" style="color: #F3F1EC; font-size: 14px">Contact</span><span>James Yerbury</span><a href="tel:0434364677" style="color: #F3F1EC; font-weight: 600">0434 364 677</a><a href="Demo.dc.html" style="color: #C9CFD6">Book Onsite Demo</a><a href="Enquire.dc.html" style="color: #C9CFD6">Enquire</a></div>
+</div>
+</footer>
+
+<!-- mobile sticky bar -->
+<div class="mbar" style="position: sticky; bottom: 0; z-index: 30; gap: 8px; padding: 10px 12px; background: #15171A; border-top: 1px solid #3A4048">
+<a class="btn" href="Shop.dc.html" style="flex: 1; min-height: 48px; padding: 0 10px; font-size: 17px">Shop</a>
+<a class="btn gho" href="Demo.dc.html" style="flex: 1.5; min-height: 48px; padding: 0 10px; font-size: 16px; white-space: nowrap">Book Onsite Demo</a>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

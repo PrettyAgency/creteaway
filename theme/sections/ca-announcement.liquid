@@ -1,0 +1,22 @@
+<div class="ca">
+  <div class="ca-announce">
+    {%- if section.settings.text != blank -%}<span>{{ section.settings.text }}</span>{%- endif -%}
+    {%- if section.settings.link_label != blank -%}
+      <a class="ca-announce__link" href="{{ section.settings.link | default: '#' }}">{{ section.settings.link_label }}</a>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "CA announcement bar",
+  "class": "ca-section-announcement",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    { "type": "text", "id": "text", "label": "Text", "default": "Produced for the Australian concrete industry" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Trade & bulk supply from 200 L to 20,000 L+" },
+    { "type": "text", "id": "link", "label": "Link (URL or #section-id)", "default": "/pages/trade-bulk-supply" }
+  ],
+  "presets": [{ "name": "CA announcement bar" }]
+}
+{% endschema %}

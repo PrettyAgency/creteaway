@@ -1,0 +1,603 @@
+{
+  "sections": {
+    "hero": {
+      "type": "ca-hero",
+      "blocks": {
+        "proof-1": {
+          "type": "proof",
+          "settings": {
+            "title": "No hydrochloric acid",
+            "text": "Non-HCl alternative"
+          }
+        },
+        "proof-2": {
+          "type": "proof",
+          "settings": {
+            "title": "Clings as foam",
+            "text": "Holds on vertical surfaces"
+          }
+        },
+        "proof-3": {
+          "type": "proof",
+          "settings": {
+            "title": "Low fume",
+            "text": "Low-corrosive formula"
+          }
+        },
+        "proof-4": {
+          "type": "proof",
+          "settings": {
+            "title": "Biodegradable",
+            "text": "Non-flammable"
+          }
+        }
+      },
+      "block_order": [
+        "proof-1",
+        "proof-2",
+        "proof-3",
+        "proof-4"
+      ],
+      "settings": {
+        "anchor": "top",
+        "use_h1": true,
+        "h1": "Crete-Away+ premium concrete remover",
+        "headline": "How much are <em>hydrochloric acid cleaners</em> really costing <em>your business?</em>",
+        "lead": "Meet Crete-Away+. A premium concrete removal system that helps protect your fleet, your people and your bottom line.",
+        "btn1_label": "Shop Crete-Away+",
+        "btn1_link": "#shop",
+        "btn2_label": "Book a Demo",
+        "btn2_link": "#demo",
+        "image_alt": "Operator applying Crete-Away+ concrete remover foam to the chute of a concrete agitator truck"
+      }
+    },
+    "logos": {
+      "type": "ca-logo-strip",
+      "blocks": {
+        "logo-1": {
+          "type": "logo",
+          "settings": {
+            "name": "Holcim",
+            "height": 26
+          }
+        },
+        "logo-2": {
+          "type": "logo",
+          "settings": {
+            "name": "Heidelberg Materials",
+            "height": 36
+          }
+        },
+        "logo-3": {
+          "type": "logo",
+          "settings": {
+            "name": "Tarmac",
+            "height": 40
+          }
+        },
+        "logo-4": {
+          "type": "logo",
+          "settings": {
+            "name": "Breedon",
+            "height": 42
+          }
+        },
+        "logo-5": {
+          "type": "logo",
+          "settings": {
+            "name": "Anglo American",
+            "height": 32
+          }
+        },
+        "logo-6": {
+          "type": "logo",
+          "settings": {
+            "name": "Tata Steel",
+            "height": 40
+          }
+        }
+      },
+      "block_order": [
+        "logo-1",
+        "logo-2",
+        "logo-3",
+        "logo-4",
+        "logo-5",
+        "logo-6"
+      ],
+      "settings": {
+        "heading": "Used by leading materials producers"
+      }
+    },
+    "shop": {
+      "type": "ca-product-grid",
+      "blocks": {
+        "size-1": {
+          "type": "size",
+          "settings": {
+            "variant_title": "5 L",
+            "title": "Crete-Away+ 5 L",
+            "description": "Trial size for tools, small plant and first-time users.",
+            "price_note": "inc. GST",
+            "note": "Ships Australia-wide",
+            "show_size_tile": true
+          }
+        },
+        "size-2": {
+          "type": "size",
+          "settings": {
+            "variant_title": "20 L",
+            "title": "Crete-Away+ 20 L",
+            "description": "The workhorse size for owner-drivers & small fleets.",
+            "badge": "Most popular",
+            "featured": true,
+            "price_note": "inc. GST",
+            "note": "Ships Australia-wide",
+            "show_size_tile": true
+          }
+        },
+        "size-3": {
+          "type": "size",
+          "settings": {
+            "variant_title": "200 L",
+            "title": "Crete-Away+ 200 L",
+            "description": "Drum supply for depots and batching plants.",
+            "price_note": "inc. GST + freight",
+            "note": "Or get a delivered quote",
+            "note_link": "/pages/trade-bulk-supply",
+            "show_size_tile": true
+          }
+        },
+        "size-4": {
+          "type": "size",
+          "settings": {
+            "variant_title": "1,000 L",
+            "title": "Crete-Away+ 1,000 L",
+            "description": "IBC supply for fleets and high-volume washdown bays.",
+            "price_note": "inc. GST + freight",
+            "note": "Or get a delivered quote",
+            "note_link": "/pages/trade-bulk-supply",
+            "show_size_tile": true
+          }
+        }
+      },
+      "block_order": [
+        "size-1",
+        "size-2",
+        "size-3",
+        "size-4"
+      ],
+      "settings": {
+        "anchor": "shop",
+        "product": "crete-away-concrete-remover",
+        "eyebrow": "Buy online",
+        "heading": "Shop Crete-Away+",
+        "intro": "Pick a size, set the quantity and add it to your cart. 5 L and 20 L ship Australia-wide; 200 L drums and 1,000 L IBCs go by freight, calculated at checkout.",
+        "acc_heading": "Foam sprayers & accessories",
+        "acc_text": "Hand pump, portable and battery foamers to get the application right.",
+        "acc_link_label": "View Accessories",
+        "acc_link": "/collections/foam-sprayers-accessories",
+        "trust_1": "Secure checkout",
+        "trust_2": "Australia-wide delivery",
+        "trust_3": "Tax invoice with every order",
+        "sds_label": "Safety Data Sheet (SDS)"
+      }
+    },
+    "problem": {
+      "type": "ca-problem",
+      "blocks": {
+        "cost-1": {
+          "type": "cost",
+          "settings": {
+            "title": "Corrosion & chemical damage",
+            "text": "Acid does not stop at the concrete. It keeps working on steel, seals and fittings."
+          }
+        },
+        "cost-2": {
+          "type": "cost",
+          "settings": {
+            "title": "Repainting & refurbishment",
+            "text": "Stripped paintwork means trucks back in the paint bay well before their time."
+          }
+        },
+        "cost-3": {
+          "type": "cost",
+          "settings": {
+            "title": "Maintenance & repairs",
+            "text": "Corroded components fail sooner and cost more to keep on the road."
+          }
+        },
+        "cost-4": {
+          "type": "cost",
+          "settings": {
+            "title": "Fleet downtime",
+            "text": "Every day a truck is off the road for repairs is a day it is not delivering."
+          }
+        },
+        "cost-5": {
+          "type": "cost",
+          "settings": {
+            "title": "Worker exposure & injury risk",
+            "text": "Fumes and splashes put the people doing the washdown directly in harm's way."
+          }
+        },
+        "cost-6": {
+          "type": "cost",
+          "settings": {
+            "title": "Environmental & compliance",
+            "text": "Corrosive runoff has to be contained, managed and accounted for."
+          }
+        }
+      },
+      "block_order": [
+        "cost-1",
+        "cost-2",
+        "cost-3",
+        "cost-4",
+        "cost-5",
+        "cost-6"
+      ],
+      "settings": {
+        "heading": "The real cost goes far beyond the price per litre.",
+        "image_alt": "Corroded concrete agitator truck with rust, peeling paint and hardened concrete build-up"
+      }
+    },
+    "intro": {
+      "type": "ca-introduce",
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "label": "On equipment",
+            "them": "Corrosive to metal and paint",
+            "us": "Low-corrosive formula"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "label": "In the air",
+            "them": "Harsh fumes",
+            "us": "Low fume"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "label": "Application",
+            "them": "Liquid that runs off",
+            "us": "Foam that clings"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "label": "After the wash",
+            "them": "Corrosive runoff",
+            "us": "Biodegradable"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4"
+      ],
+      "settings": {
+        "anchor": "why",
+        "eyebrow": "The better alternative",
+        "heading": "A smarter way to clean. <em>A better way to protect.</em>",
+        "text": "<p>Crete-Away+ is a concrete remover that breaks down the cement structure in hardened concrete, so the residue simply rinses or wipes away. It is applied as a dense foam that stays where you put it - and it does the job without hydrochloric acid.</p>",
+        "col_them": "Hydrochloric acid",
+        "col_us": "Crete-Away+",
+        "footnote": "Contains no muriatic, hydrochloric, hydrofluoric, sulfuric or phosphoric acid.",
+        "image_alt": "Crete-Away+ premium concrete remover, 20 litre container"
+      }
+    },
+    "benefits": {
+      "type": "ca-benefits",
+      "blocks": {
+        "benefit-1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "shield",
+            "title": "Protect your <em>assets</em>",
+            "points": "Reduces corrosion and chemical attack\nHelps extend equipment life\nLess repainting and refurbishment\nBetter fleet presentation"
+          }
+        },
+        "benefit-2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "people",
+            "title": "Protect your <em>people</em>",
+            "points": "Low-corrosive formula\nVery low fumes\nSafer handling than conventional hydrochloric acid cleaners\nSupports a safer workplace"
+          }
+        },
+        "benefit-3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "leaf",
+            "title": "Protect the <em>environment</em>",
+            "points": "Biodegradable formula\nReduced corrosive runoff\nSupports environmental compliance\nContributes to ESG objectives"
+          }
+        }
+      },
+      "block_order": [
+        "benefit-1",
+        "benefit-2",
+        "benefit-3"
+      ],
+      "settings": {
+        "flush_top": true
+      }
+    },
+    "proof": {
+      "type": "ca-before-after",
+      "settings": {
+        "anchor": "proof"
+      }
+    },
+    "how": {
+      "type": "ca-how-it-works",
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "title": "Apply",
+            "image_alt": "Foam lance applying Crete-Away+ concrete remover foam to hardened concrete on steel",
+            "text": "Spray or brush Crete-Away+ onto the hardened concrete. The foam clings, even on vertical surfaces."
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "title": "Allow it to work",
+            "image_alt": "Crete-Away+ foam working into hardened concrete build-up",
+            "text": "Leave for approximately 10-20 minutes, depending on the build-up and the manufacturer's instructions."
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "title": "Rinse",
+            "image_alt": "Operator rinsing a clean steel agitator truck chute",
+            "text": "Rinse or wipe away the loosened residue. That is the whole process."
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3"
+      ],
+      "settings": {
+        "anchor": "how"
+      }
+    },
+    "applications": {
+      "type": "ca-applications",
+      "blocks": {
+        "tag-1": {
+          "type": "tag",
+          "settings": {
+            "label": "Agitator & mixer trucks"
+          }
+        },
+        "tag-2": {
+          "type": "tag",
+          "settings": {
+            "label": "Chutes, hoppers & frames"
+          }
+        },
+        "tag-3": {
+          "type": "tag",
+          "settings": {
+            "label": "Concrete pumps"
+          }
+        },
+        "tag-4": {
+          "type": "tag",
+          "settings": {
+            "label": "Batching plants"
+          }
+        },
+        "tag-5": {
+          "type": "tag",
+          "settings": {
+            "label": "Formwork & moulds"
+          }
+        },
+        "tag-6": {
+          "type": "tag",
+          "settings": {
+            "label": "Screeds, vibrators & augers"
+          }
+        },
+        "tag-7": {
+          "type": "tag",
+          "settings": {
+            "label": "Saws, shovels & finishing tools"
+          }
+        }
+      },
+      "block_order": [
+        "tag-1",
+        "tag-2",
+        "tag-3",
+        "tag-4",
+        "tag-5",
+        "tag-6",
+        "tag-7"
+      ],
+      "settings": {
+        "anchor": "applications",
+        "flush_top": true,
+        "link_label": "See all applications",
+        "link": "/pages/applications"
+      }
+    },
+    "ledger": {
+      "type": "ca-cost-ledger",
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "How much is corrosion costing you?"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "How often are trucks repainted?"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "What does downtime cost your business?"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "What about maintenance and repairs?"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "What's the cost of a chemical injury?"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ],
+      "settings": {}
+    },
+    "bulk": {
+      "type": "ca-bulk-band",
+      "settings": {
+        "anchor": "bulk",
+        "btn_link": "#demo"
+      }
+    },
+    "provenance": {
+      "type": "ca-provenance",
+      "blocks": {
+        "item-1": {
+          "type": "item",
+          "settings": {
+            "flag": "uk",
+            "title": "Established formulation",
+            "text": "Developed in the United Kingdom and in use across ready-mix, quarrying and plant operations."
+          }
+        },
+        "item-2": {
+          "type": "item",
+          "settings": {
+            "flag": "au",
+            "title": "Australian production",
+            "text": "Manufactured under licence in Australia and supplied by Environmental Control Systems - local stock, local support."
+          }
+        }
+      },
+      "block_order": [
+        "item-1",
+        "item-2"
+      ],
+      "settings": {
+        "eyebrow": "Provenance",
+        "heading": "Developed in the UK. Produced in Australia for the Australian market."
+      }
+    },
+    "demo": {
+      "type": "ca-enquiry-form",
+      "settings": {
+        "anchor": "demo"
+      }
+    },
+    "faq": {
+      "type": "ca-faq",
+      "blocks": {
+        "question-1": {
+          "type": "question",
+          "settings": {
+            "question": "Does Crete-Away+ contain acid?",
+            "answer": "<p>It contains no muriatic, hydrochloric, hydrofluoric, sulfuric or phosphoric acid. It is a low-corrosive, low-fume alternative to conventional hydrochloric acid cleaners.</p>"
+          }
+        },
+        "question-2": {
+          "type": "question",
+          "settings": {
+            "question": "What surfaces can I use it on?",
+            "answer": "<p>Steel, aluminium, wood, plastic, rubber, fibreglass, glass and painted surfaces, when used in line with the manufacturer's instructions.</p>"
+          }
+        },
+        "question-3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I apply it?",
+            "answer": "<p>Spray it on with a foam sprayer or brush it on, neat or diluted according to the manufacturer's instructions. Leave it for around 10-20 minutes depending on the build-up, then rinse or wipe away.</p>"
+          }
+        },
+        "question-4": {
+          "type": "question",
+          "settings": {
+            "question": "How are 200 L drums and 1,000 L IBCs delivered?",
+            "answer": "<p>By freight. Freight is calculated at checkout, or send us your delivery postcode and quantity and we will come back with a delivered price.</p>"
+          }
+        },
+        "question-5": {
+          "type": "question",
+          "settings": {
+            "question": "Where can I get the Safety Data Sheet?",
+            "answer": "<p>The Safety Data Sheet (SDS) and technical data sheet are available on request. Call us or use the enquiry form and we will send them through.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question-1",
+        "question-2",
+        "question-3",
+        "question-4",
+        "question-5"
+      ],
+      "settings": {
+        "anchor": "faq",
+        "heading": "Straight answers",
+        "open_first": true,
+        "schema": true
+      }
+    },
+    "final": {
+      "type": "ca-final-cta",
+      "settings": {
+        "btn1_link": "#shop",
+        "btn2_link": "#demo"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "logos",
+    "shop",
+    "problem",
+    "intro",
+    "benefits",
+    "proof",
+    "how",
+    "applications",
+    "ledger",
+    "bulk",
+    "provenance",
+    "demo",
+    "faq",
+    "final"
+  ]
+}
