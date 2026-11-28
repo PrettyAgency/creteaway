@@ -16,6 +16,12 @@
       "type": "ca-howitworks-routine-surfaces",
       "settings": {}
     },
+    "shop": {
+      "type": "ca-howitworks-shop",
+      "settings": {
+        "product": "crete-away-concrete-remover"
+      }
+    },
     "faq": {
       "type": "ca-howitworks-faq",
       "settings": {}
@@ -30,6 +36,7 @@
     "steps",
     "what-you-need",
     "routine-surfaces",
+    "shop",
     "faq",
     "closing-cta"
   ]
