@@ -6,6 +6,12 @@ Shopify website for Crete-Away+, a premium concrete remover for the Australian c
 - **Demos and sales contact:** James Yerbury, Delmix Engineering
 - **Built by:** PRETTY Advertising Agency
 
+## Browse the site
+
+Live preview: **https://prettyagency.github.io/creteaway/site/**
+
+This is a static copy of the Shopify theme, rendered page by page so you can click through the full site in a browser. The cart and forms show a preview note here; they work on the live store.
+
 ## What's in this repo
 
 | Folder | Contents |
