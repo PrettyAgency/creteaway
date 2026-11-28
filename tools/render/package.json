@@ -1,0 +1,7 @@
+{
+  "dependencies": {
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/inter": "^5.3.0",
+    "liquidjs": "^10.30.1"
+  }
+}

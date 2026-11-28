@@ -1,0 +1,76 @@
+{
+  "sections": {
+    "policy": {
+      "type": "ca-policy",
+      "settings": {
+        "eyebrow": "Policies",
+        "heading": "Shipping & Delivery",
+        "intro": "We deliver Crete-Away+ Australia-wide, from single 5 L packs to 1,000 L IBCs.",
+        "updated": "November 2026"
+      },
+      "blocks": {
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "heading": "Where we deliver",
+            "body": "<p>We deliver to business and residential addresses across Australia. Remote areas may take longer and can attract extra freight.</p>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "heading": "5 L and 20 L packs",
+            "body": "<p>We send packs by road courier. You see the freight cost at checkout before you pay. We dispatch orders within [X] business days of payment.</p>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "heading": "200 L drums and 1,000 L IBCs",
+            "body": "<p>We deliver drums and IBCs on a pallet by truck. We quote freight to your site before dispatch and confirm a delivery window with you.</p><p>When you order, tell us about site access, delivery hours and whether you have a forklift or other safe way to unload. A tailgate truck can be arranged at extra cost where there is no forklift.</p>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "heading": "Tracking",
+            "body": "<p>We email you when your order leaves, with tracking details where the carrier provides them.</p>"
+          }
+        },
+        "c5": {
+          "type": "clause",
+          "settings": {
+            "heading": "Damaged or leaking on arrival",
+            "body": "<p>Check your delivery when it arrives. If a container is damaged or leaking, do not use it. Take photos, note it on the delivery paperwork if you can, and contact us within 2 business days. We will arrange a replacement.</p>"
+          }
+        },
+        "c6": {
+          "type": "clause",
+          "settings": {
+            "heading": "Regular and bulk supply",
+            "body": "<p>For standing orders, depot deliveries or trade pricing, see <a href=\"/pages/trade-bulk-supply\">Trade &amp; Bulk Supply</a>.</p>"
+          }
+        },
+        "c7": {
+          "type": "clause",
+          "settings": {
+            "heading": "Contact us",
+            "body": "<p>Environmental Control Systems [ABN to be confirmed]<br>[Business address to be confirmed]<br>Phone James Yerbury on <a href=\"tel:0434364677\">0434 364 677</a> or use the <a href=\"/pages/contact\">Enquire</a> form.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7"
+      ]
+    }
+  },
+  "order": [
+    "policy"
+  ]
+}
