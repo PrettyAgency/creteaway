@@ -18,3 +18,11 @@
     }
   }, true);
 })();
+
+/* Preview only: open the product page on the size in the link (?variant=), as Shopify does on the live store. */
+window.addEventListener('load', function () {
+  var m = location.search.match(/[?&]variant=(\d+)/);
+  if (!m) return;
+  var btn = document.querySelector('[data-ca-size="' + m[1] + '"]');
+  if (btn && btn.getAttribute('aria-pressed') !== 'true') btn.click();
+});

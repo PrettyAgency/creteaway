@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "policy": {
+      "type": "ca-policy",
+      "settings": {
+        "eyebrow": "Policies",
+        "heading": "Returns & Refunds",
+        "intro": "How to return Crete-Away+, and when we refund.",
+        "updated": "November 2026"
+      },
+      "blocks": {
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "heading": "Faulty, damaged or wrong item",
+            "body": "<p>If your order arrives damaged, faulty or not what you ordered, contact us. We will replace it or refund you, and we pay the freight. This does not affect your rights under the Australian Consumer Law.</p>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "heading": "Change of mind",
+            "body": "<p>We accept change-of-mind returns of unopened, sealed containers within [30] days of delivery, in a condition we can resell. You pay the return freight. For safety reasons we cannot accept opened containers as change-of-mind returns.</p>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "heading": "How to return",
+            "body": "<p>Contact us first with your order number. We will give you a return number and packing instructions. Please do not send product back without a return number, as chemical returns must be packed and labelled correctly for the carrier.</p>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "heading": "Refunds",
+            "body": "<p>Once we receive and check the returned goods, we refund to your original payment method within [X] business days. Trade account returns are credited to your account.</p>"
+          }
+        },
+        "c5": {
+          "type": "clause",
+          "settings": {
+            "heading": "Contact us",
+            "body": "<p>Environmental Control Systems [ABN to be confirmed]<br>[Business address to be confirmed]<br>Phone James Yerbury on <a href=\"tel:0434364677\">0434 364 677</a> or use the <a href=\"/pages/contact\">Enquire</a> form.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
+    }
+  },
+  "order": [
+    "policy"
+  ]
+}

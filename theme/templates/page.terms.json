@@ -1,0 +1,100 @@
+{
+  "sections": {
+    "policy": {
+      "type": "ca-policy",
+      "settings": {
+        "eyebrow": "Policies",
+        "heading": "Terms of Sale",
+        "intro": "These terms apply to every order you place on this website. Please read them with our Shipping, Returns and Warranty pages.",
+        "updated": "November 2026"
+      },
+      "blocks": {
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "heading": "Who you are buying from",
+            "body": "<p>Crete-Away+ is sold in Australia by Environmental Control Systems [ABN to be confirmed]. When you order on this website, your contract is with Environmental Control Systems.</p>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "heading": "Prices and payment",
+            "body": "<p>Prices are in Australian dollars and include GST. For 5 L and 20 L packs, freight is added at checkout. Prices for 200 L drums and 1,000 L IBCs exclude freight, which we quote to your site before dispatch.</p><p>You pay at checkout using the methods shown. Approved trade accounts pay on 30-day terms from the invoice date.</p>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "heading": "Your order",
+            "body": "<p>We accept your order when we confirm it by email. We may decline or cancel an order, for example if stock is not available or a price was shown in error. If we cancel, we refund what you paid in full.</p>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "heading": "Delivery, risk and ownership",
+            "body": "<p>Delivery is covered on our <a href=\"/pages/shipping\">Shipping</a> page. Risk in the goods passes to you on delivery. Ownership passes to you once we receive payment in full.</p>"
+          }
+        },
+        "c5": {
+          "type": "clause",
+          "settings": {
+            "heading": "Safe use",
+            "body": "<p>Read the label and the Safety Data Sheet before use, and use Crete-Away+ only as directed. Store it as the Safety Data Sheet describes and keep it out of reach of children.</p>"
+          }
+        },
+        "c6": {
+          "type": "clause",
+          "settings": {
+            "heading": "Your rights under Australian Consumer Law",
+            "body": "<p>Nothing in these terms excludes, restricts or changes the rights you have under the Australian Consumer Law.</p><p>Our goods come with guarantees that cannot be excluded under the Australian Consumer Law. You are entitled to a replacement or refund for a major failure and compensation for any other reasonably foreseeable loss or damage. You are also entitled to have the goods repaired or replaced if the goods fail to be of acceptable quality and the failure does not amount to a major failure.</p>"
+          }
+        },
+        "c7": {
+          "type": "clause",
+          "settings": {
+            "heading": "Limits on our liability",
+            "body": "<p>Where the law allows us to limit our liability, and the goods are not of a kind ordinarily bought for personal, domestic or household use, our liability is limited to replacing the goods, supplying equivalent goods, or paying the cost of doing either.</p>"
+          }
+        },
+        "c8": {
+          "type": "clause",
+          "settings": {
+            "heading": "Privacy",
+            "body": "<p>We use the details you give us to process your order, arrange delivery and answer your questions. We do not sell your details.</p>"
+          }
+        },
+        "c9": {
+          "type": "clause",
+          "settings": {
+            "heading": "Governing law",
+            "body": "<p>These terms are governed by the laws of [State to be confirmed], Australia.</p>"
+          }
+        },
+        "c10": {
+          "type": "clause",
+          "settings": {
+            "heading": "Contact us",
+            "body": "<p>Environmental Control Systems [ABN to be confirmed]<br>[Business address to be confirmed]<br>Phone James Yerbury on <a href=\"tel:0434364677\">0434 364 677</a> or use the <a href=\"/pages/contact\">Enquire</a> form.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5",
+        "c6",
+        "c7",
+        "c8",
+        "c9",
+        "c10"
+      ]
+    }
+  },
+  "order": [
+    "policy"
+  ]
+}

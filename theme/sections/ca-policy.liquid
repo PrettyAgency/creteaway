@@ -1,0 +1,64 @@
+{%- comment -%}
+  Policy page (Terms, Shipping, Warranty, Returns). Each clause is a block, so the text can be edited in the theme editor.
+{%- endcomment -%}
+<style>
+.cap .ca-policy{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(32px,4cqi,64px);align-items:start}
+.cap .ca-policy-aside{position:sticky;top:100px}
+.cap .ca-policy-body p{margin:0 0 12px}.cap .ca-policy-body p:last-child{margin-bottom:0}
+.cap .ca-policy-body ul{margin:0 0 12px;padding-left:20px}.cap .ca-policy-body li{margin-bottom:6px}
+.cap .ca-policy-body a{color:#B3202C}
+@media (max-width:900px){.cap .ca-policy{grid-template-columns:1fr}.cap .ca-policy-aside{position:static}}
+</style>
+<div class="cap">
+<section style="background: #F3F1EC; padding: clamp(40px,5cqi,72px) clamp(20px,5cqi,80px) clamp(32px,4cqi,56px)">
+<div class="wrap">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: #5B6B7A; margin-bottom: 18px"><a href="{{ routes.root_url }}" style="color: #5B6B7A">Home</a> / <span style="color: #15171A">{{ section.settings.heading | escape }}</span></nav>
+<p class="eye" style="color: #B3202C; margin-bottom: 14px">{{ section.settings.eyebrow | escape }}</p>
+<h1 class="dsp" style="font-size: clamp(44px,6cqi,88px); max-width: 14em">{{ section.settings.heading | escape }}</h1>
+{%- if section.settings.intro != blank -%}<p style="max-width: 38em; margin: 22px 0 0; color: #3A4048; font-size: clamp(17px,1.5cqi,20px)">{{ section.settings.intro | escape }}</p>{%- endif -%}
+{%- if section.settings.updated != blank -%}<p style="margin: 18px 0 0; font-size: 14px; color: #5B6B7A">Last updated {{ section.settings.updated | escape }}</p>{%- endif -%}
+</div>
+</section>
+<section style="background: #fff; padding: clamp(40px,5cqi,80px) clamp(20px,5cqi,80px)">
+<div class="wrap ca-policy">
+<div style="max-width: 46em">
+{%- for block in section.blocks -%}
+<div {{ block.shopify_attributes }} style="padding: 28px 0; border-top: 1px solid #E7E4DD">
+<h2 class="dsp" style="font-size: clamp(24px,2.2cqi,30px); margin-bottom: 12px">{{ block.settings.heading | escape }}</h2>
+<div class="ca-policy-body" style="color: #3A4048; font-size: 16px; line-height: 1.65">{{ block.settings.body }}</div>
+</div>
+{%- endfor -%}
+</div>
+<aside class="ca-policy-aside" style="background: #F3F1EC; padding: 28px">
+<p class="eye" style="color: #15171A; font-size: 14px; margin-bottom: 10px">Questions?</p>
+<p style="margin: 0 0 16px; color: #3A4048; font-size: 15px">Talk to James about orders, freight or anything on this page.</p>
+<a href="tel:0434364677" style="display: block; color: #15171A; font-weight: 600; font-size: 18px; margin-bottom: 16px">0434 364 677</a>
+<a href="/pages/contact" class="btn">Enquire</a>
+</aside>
+</div>
+</section>
+</div>
+
+{% schema %}
+{
+  "name": "Policy page",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "Policies" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Policy" },
+    { "type": "textarea", "id": "intro", "label": "Intro" },
+    { "type": "text", "id": "updated", "label": "Last updated" }
+  ],
+  "blocks": [
+    {
+      "type": "clause",
+      "name": "Clause",
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Clause" },
+        { "type": "richtext", "id": "body", "label": "Text", "default": "<p>Clause text.</p>" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Policy page" }],
+  "enabled_on": { "templates": ["page"] }
+}
+{% endschema %}

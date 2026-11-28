@@ -1,0 +1,60 @@
+{
+  "sections": {
+    "policy": {
+      "type": "ca-policy",
+      "settings": {
+        "eyebrow": "Policies",
+        "heading": "Product Warranty",
+        "intro": "What we guarantee about Crete-Away+, and how to make a claim.",
+        "updated": "November 2026"
+      },
+      "blocks": {
+        "c1": {
+          "type": "clause",
+          "settings": {
+            "heading": "What we guarantee",
+            "body": "<p>Crete-Away+ is made to its published specification. Used as directed on the label and Safety Data Sheet, it will remove hardened concrete as described on this website.</p><p>The product keeps this performance for [shelf life to be confirmed] from the date of manufacture when stored in its sealed container as the Safety Data Sheet describes.</p>"
+          }
+        },
+        "c2": {
+          "type": "clause",
+          "settings": {
+            "heading": "What is not covered",
+            "body": "<ul><li>Use that does not follow the label directions, such as incorrect dilution or contact time</li><li>Storage outside the conditions in the Safety Data Sheet</li><li>Product that has been contaminated, decanted or mixed with other chemicals</li><li>Product used after its shelf life</li></ul>"
+          }
+        },
+        "c3": {
+          "type": "clause",
+          "settings": {
+            "heading": "How to make a claim",
+            "body": "<p>Contact us with your order number, the batch number from the container label, photos and a short description of the problem. We will respond within [X] business days and, if the claim is accepted, replace the product or refund the price. You do not pay to make a claim, and we cover any return freight on accepted claims.</p>"
+          }
+        },
+        "c4": {
+          "type": "clause",
+          "settings": {
+            "heading": "Your rights under Australian Consumer Law",
+            "body": "<p>This warranty is in addition to your other rights and remedies under the law.</p><p>Our goods come with guarantees that cannot be excluded under the Australian Consumer Law. You are entitled to a replacement or refund for a major failure and compensation for any other reasonably foreseeable loss or damage. You are also entitled to have the goods repaired or replaced if the goods fail to be of acceptable quality and the failure does not amount to a major failure.</p>"
+          }
+        },
+        "c5": {
+          "type": "clause",
+          "settings": {
+            "heading": "Warrantor",
+            "body": "<p>Environmental Control Systems [ABN to be confirmed]<br>[Business address to be confirmed]<br>Phone James Yerbury on <a href=\"tel:0434364677\">0434 364 677</a> or use the <a href=\"/pages/contact\">Enquire</a> form.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "c1",
+        "c2",
+        "c3",
+        "c4",
+        "c5"
+      ]
+    }
+  },
+  "order": [
+    "policy"
+  ]
+}

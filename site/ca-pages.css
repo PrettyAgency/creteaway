@@ -109,3 +109,4 @@
 .cap .pdp details{border-top:1px solid #DAD6CC}
 .cap .pdp details:last-child{border-bottom:1px solid #DAD6CC}
 
+@media (max-width:430px){.cap .herobtns{flex-wrap:wrap!important}.cap .herobtns .btn{flex:1 1 auto}}
