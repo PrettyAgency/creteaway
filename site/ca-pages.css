@@ -93,6 +93,11 @@
 @container (max-width:860px){.cap .mbar{display:flex}
 .cap .hero{background-image:linear-gradient(180deg,rgba(255,255,255,.94) 0%,rgba(255,255,255,.9) 60%,rgba(255,255,255,.72) 100%),url(../theme/assets/concrete-removal-before-after-steel-panel.jpg)}
 }
+.cap .navtel:hover{color:#B3202C!important}
+@container (max-width:1180px){.cap .navtel{font-size:19px!important}
+}
+@container (max-width:600px){.cap .navtel-t{display:none}
+}
 .cap .chips{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0;padding:0;min-width:0}
 .cap .chips legend{font-size:13px;color:#3A4048;padding:0;margin-bottom:8px}
 .cap .chip{position:relative;flex-direction:row;align-items:center;gap:0;font-size:14px;color:#15171A;border:1px solid #B9B4A8;background:#F7F6F2;min-height:44px;padding:0 14px;cursor:pointer}
@@ -109,4 +114,4 @@
 .cap .pdp details{border-top:1px solid #DAD6CC}
 .cap .pdp details:last-child{border-bottom:1px solid #DAD6CC}
 
-@media (max-width:430px){.cap .herobtns{flex-wrap:wrap!important}.cap .herobtns .btn{flex:1 1 auto}}
+.cap [hidden]{display:none!important}@media (max-width:430px){.cap .herobtns{flex-wrap:wrap!important}.cap .herobtns .btn{flex:1 1 auto}}

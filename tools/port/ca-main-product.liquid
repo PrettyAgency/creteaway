@@ -1,7 +1,8 @@
 {%- comment -%}
   Crete-Away+ product page buy box, ported from the approved design (Product.dc.html).
-  One product with a Size option. Choosing a size swaps the image, price, size note, shipping line,
-  quote link and URL (?variant=), so each size has its own shareable address.
+  One product with Size and Pack options. Choosing a size swaps the image, price, size note, shipping line,
+  quote link and URL (?variant=), so each size has its own shareable address. Sizes sold by the pallet
+  (Pack option "Pallet of 16" etc.) show a Pack choice with the per-pack price.
 {%- endcomment -%}
 {%- liquid
   assign current = product.selected_or_first_available_variant
@@ -9,9 +10,22 @@
   assign size_uses = 'Trial size for tools, small plant and first-time users.|The workhorse size for owner-drivers and small fleets.|Drum supply for depots and batching plants.|IBC supply for fleets and high-volume washdown bays.' | split: '|'
   assign size_imgs = 'crete-away-concrete-remover-20-litre.png|crete-away-concrete-remover-20-litre.png|crete-away-concrete-remover-1000-litre-ibc.jpg|crete-away-concrete-remover-1000-litre-ibc.jpg' | split: '|'
   assign is_bulk = false
-  if current.option1 == '200 L' or current.option1 == '1,000 L'
+  if current.option1 == '200 L' or current.option1 == '1,000 L' or current.option2 contains 'Pallet'
     assign is_bulk = true
   endif
+  assign unit_note = ''
+  if current.option2 contains 'Pallet'
+    assign n = current.option2 | remove: 'Pallet of ' | plus: 0
+    if n > 0
+      assign unit_note = current.price | divided_by: n | money_without_trailing_zeros | append: ' ea'
+    endif
+  endif
+  assign pack_count = 0
+  for v in product.variants
+    if v.option1 == current.option1
+      assign pack_count = pack_count | plus: 1
+    endif
+  endfor
   assign idx = 1
   assign use = ''
   for s in size_names
@@ -64,7 +78,7 @@
 <h1 class="dsp" style="font-size: clamp(38px,4.4cqi,60px)">{{ product.title }}</h1>
 <p style="margin: 14px 0 0; color: #3A4048">Removes hardened concrete from trucks, plant and tools with a low-corrosive foam. No hydrochloric acid.</p>
 </div>
-<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span class="dsp" style="font-size: 44px" data-ca-price>{{ current.price | money_without_trailing_zeros }}</span><span style="font-size: 15px; color: #3A4048" data-ca-price-note>inc. GST{% if is_bulk %} + freight{% endif %}</span></div>
+<div style="display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap"><span class="dsp" style="font-size: 44px" data-ca-price>{{ current.price | money_without_trailing_zeros }}</span><span style="font-size: 15px; color: #3A4048" data-ca-price-note>inc. GST{% if is_bulk %} + freight{% endif %}</span><span class="dsp" style="font-size: 22px; color: #B3202C" data-ca-unit{% if unit_note == blank %} hidden{% endif %}>{{ unit_note }}</span></div>
 
 {%- form 'product', product, data-ca-atc: '', class: 'ca-cform' -%}
 <input type="hidden" name="id" value="{{ current.id }}" data-ca-variant-id>
@@ -72,12 +86,28 @@
 <fieldset style="border: 0; margin: 0; padding: 0; min-width: 0">
 <legend style="font-size: 14px; color: #3A4048; margin-bottom: 10px; padding: 0">{{ product.options.first }}: <strong style="color: #15171A" data-ca-size-label>{{ current.option1 }}</strong></legend>
 <div class="sizes">
+{%- assign seen = '|' -%}
 {%- for v in product.variants -%}
-<button type="button" class="size" data-ca-size="{{ v.id }}" aria-pressed="{% if v.id == current.id %}true{% else %}false{% endif %}">{{ v.option1 }}</button>
+{%- assign key = '|' | append: v.option1 | append: '|' -%}
+{%- unless seen contains key -%}
+{%- assign seen = seen | append: v.option1 | append: '|' -%}
+<button type="button" class="size" data-ca-size="{{ v.id }}" data-ca-size-name="{{ v.option1 | escape }}" aria-pressed="{% if v.option1 == current.option1 %}true{% else %}false{% endif %}">{{ v.option1 }}</button>
+{%- endunless -%}
 {%- endfor -%}
 </div>
 <p style="margin: 12px 0 0; font-size: 15px; color: #3A4048" data-ca-size-use>{{ use }}</p>
 </fieldset>
+{%- if product.options.size > 1 -%}
+<fieldset data-ca-packs style="border: 0; margin: 20px 0 0; padding: 0; min-width: 0"{% if pack_count < 2 %} hidden{% endif %}>
+<legend style="font-size: 14px; color: #3A4048; margin-bottom: 10px; padding: 0">{{ product.options[1] }}: <strong style="color: #15171A" data-ca-pack-label>{{ current.option2 }}</strong></legend>
+<div class="sizes">
+{%- for v in product.variants -%}
+{%- assign vn = v.option2 | remove: 'Pallet of ' | plus: 0 -%}
+<button type="button" class="size" data-ca-pack="{{ v.id }}" data-ca-pack-size="{{ v.option1 | escape }}" aria-pressed="{% if v.id == current.id %}true{% else %}false{% endif %}"{% if v.option1 != current.option1 %} hidden{% endif %}>{% if v.option2 contains 'Pallet' and vn > 0 %}{{ v.option2 }} <span style="font-weight: 500; opacity: .75">{{ v.price | divided_by: vn | money_without_trailing_zeros }} ea</span>{% else %}{{ v.option2 }}{% endif %}</button>
+{%- endfor -%}
+</div>
+</fieldset>
+{%- endif -%}
 {%- endunless -%}
 <div style="display: flex; gap: 10px">
 <div class="ca-qty" role="group" aria-label="Quantity" style="display: flex; align-items: center; border: 1px solid #C9C5BB"><button type="button" data-ca-qty-step="-1" aria-label="Decrease quantity" style="width: 44px; height: 54px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">−</button><input type="number" name="quantity" value="1" min="1" aria-label="Quantity" style="height: 54px"><button type="button" data-ca-qty-step="1" aria-label="Increase quantity" style="width: 44px; height: 54px; border: 0; background: transparent; font-size: 20px; color: #15171A; cursor: pointer">+</button></div>
@@ -123,7 +153,8 @@
           assign v_img = v.featured_image | image_url: width: 1400
         endif
       -%}
-      {"id": {{ v.id }}, "size": {{ v.option1 | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "available": {{ v.available | json }}, "use": {{ v_use | json }}, "img": {{ v_img | json }}, "url": {{ v.url | json }}}{% unless forloop.last %},{% endunless %}
+      {%- assign vn = v.option2 | remove: 'Pallet of ' | plus: 0 -%}{%- assign v_unit = '' -%}{%- if v.option2 contains 'Pallet' and vn > 0 -%}{%- assign v_unit = v.price | divided_by: vn | money_without_trailing_zeros | append: ' ea' -%}{%- endif -%}
+      {"id": {{ v.id }}, "size": {{ v.option1 | json }}, "pack": {{ v.option2 | json }}, "unit": {{ v_unit | json }}, "price": {{ v.price | money_without_trailing_zeros | json }}, "available": {{ v.available | json }}, "use": {{ v_use | json }}, "img": {{ v_img | json }}, "url": {{ v.url | json }}}{% unless forloop.last %},{% endunless %}
     {%- endfor -%}
   ]
 }

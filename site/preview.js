@@ -23,6 +23,6 @@
 window.addEventListener('load', function () {
   var m = location.search.match(/[?&]variant=(\d+)/);
   if (!m) return;
-  var btn = document.querySelector('[data-ca-size="' + m[1] + '"]');
-  if (btn && btn.getAttribute('aria-pressed') !== 'true') btn.click();
+  var btn = document.querySelector('[data-ca-pack="' + m[1] + '"]') || document.querySelector('[data-ca-size="' + m[1] + '"]');
+  if (btn) btn.click();
 });

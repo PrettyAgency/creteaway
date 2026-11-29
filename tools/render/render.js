@@ -47,11 +47,11 @@ class FormTag extends Tag {
 }
 engine.registerTag('form', FormTag);
 
-const sizes = [['5 L', 8900], ['20 L', 32500], ['200 L', 150000], ['1,000 L', 390000]];
+const sizes = [[1000, '5 L', 'Single', 8500], [1001, '20 L', 'Single', 27900], [1004, '20 L', 'Pallet of 16', 360000], [1005, '20 L', 'Pallet of 32', 624000], [1002, '200 L', 'Single', 165800], [1003, '1,000 L', 'Single', 845000]];
 const product = {
   title: 'Crete-Away+ Concrete Remover', url: '/products/crete-away-concrete-remover', description: '', has_only_default_variant: false,
-  options: ['Size'], media: [], featured_image: null,
-  variants: sizes.map(([s, p], i) => ({ id: 1000 + i, title: s, option1: s, price: p, available: true, url: '/products/crete-away-concrete-remover?variant=' + (1000 + i), featured_image: null })),
+  options: ['Size', 'Pack'], media: [], featured_image: null,
+  variants: sizes.map(([id, s, pk, p]) => ({ id, title: s + ' / ' + pk, option1: s, option2: pk, price: p, available: true, url: '/products/crete-away-concrete-remover?variant=' + id, featured_image: null })),
 };
 product.selected_or_first_available_variant = product.variants[1];
 const pump = null;

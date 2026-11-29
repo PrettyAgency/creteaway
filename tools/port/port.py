@@ -171,7 +171,7 @@ BASE = '''/* Crete-Away+ page styles, ported from the approved Claude Design art
 .ca-mbar-wrap{position:fixed;left:0;right:0;bottom:0;z-index:30;display:none}
 @media (max-width:860px){.ca-mbar-wrap{display:block}.ca-mbar-wrap .mbar{display:flex!important}body.ca-has-mbar{padding-bottom:72px}}
 '''
-THEME_ONLY_CSS = '@media (max-width:430px){.cap .herobtns{flex-wrap:wrap!important}.cap .herobtns .btn{flex:1 1 auto}}\n'
+THEME_ONLY_CSS = '.cap [hidden]{display:none!important}@media (max-width:430px){.cap .herobtns{flex-wrap:wrap!important}.cap .herobtns .btn{flex:1 1 auto}}\n'
 open(THEME + 'assets/ca-pages.css.liquid', 'w').write(BASE + scoped + '\n' + THEME_ONLY_CSS)
 
 

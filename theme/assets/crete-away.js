@@ -111,30 +111,50 @@
     var thumbs = pdp.querySelectorAll('[data-ca-thumb]');
     var sizes = pdp.querySelectorAll('[data-ca-size]');
 
-    sizes.forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var v = variants.filter(function (x) { return String(x.id) === btn.getAttribute('data-ca-size'); })[0];
-        if (!v) return;
-        setPressed(sizes, btn);
-        var bulk = v.size === '200 L' || v.size === '1,000 L';
-        q('[data-ca-variant-id]').value = v.id;
-        q('[data-ca-price]').textContent = v.price;
-        q('[data-ca-price-note]').textContent = bulk ? 'inc. GST + freight' : 'inc. GST';
-        if (q('[data-ca-size-label]')) q('[data-ca-size-label]').textContent = v.size;
-        if (q('[data-ca-size-use]')) q('[data-ca-size-use]').textContent = v.use;
-        q('[data-ca-ship]').textContent = bulk ? 'Freight calculated at checkout' : 'Ships Australia-wide';
-        q('[data-ca-quote]').hidden = !bulk;
-        q('[data-ca-badge]').hidden = v.size !== '20 L';
-        var atc = q('[data-ca-atc-button]');
-        atc.disabled = !v.available;
-        atc.textContent = v.available ? 'Add to Cart' : 'Sold Out';
-        if (v.img) {
-          main.src = v.img;
-          main.alt = main.alt.replace(/\S+ L$|[\d,]+ L$/, v.size);
-          if (packThumb) { packThumb.setAttribute('data-ca-thumb', v.img); packThumb.querySelector('img').src = v.img; setPressed(thumbs, packThumb); }
-        }
-        try { history.replaceState({}, '', v.url); } catch (err) {}
+    var packs = pdp.querySelectorAll('[data-ca-pack]');
+    var packBox = q('[data-ca-packs]');
+    var byId = function (id) { return variants.filter(function (x) { return String(x.id) === String(id); })[0]; };
+
+    var select = function (v) {
+      if (!v) return;
+      var pallet = /pallet/i.test(v.pack || '');
+      var bulk = v.size === '200 L' || v.size === '1,000 L' || pallet;
+      sizes.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-ca-size-name') === v.size ? 'true' : 'false'); });
+      var sameSize = 0;
+      packs.forEach(function (b) {
+        var match = b.getAttribute('data-ca-pack-size') === v.size;
+        b.hidden = !match;
+        if (match) sameSize++;
+        b.setAttribute('aria-pressed', b.getAttribute('data-ca-pack') === String(v.id) ? 'true' : 'false');
       });
+      if (packBox) packBox.hidden = sameSize < 2;
+      if (q('[data-ca-pack-label]')) q('[data-ca-pack-label]').textContent = v.pack || '';
+      q('[data-ca-variant-id]').value = v.id;
+      q('[data-ca-price]').textContent = v.price;
+      q('[data-ca-price-note]').textContent = bulk ? 'inc. GST + freight' : 'inc. GST';
+      var unit = q('[data-ca-unit]');
+      if (unit) { unit.textContent = v.unit || ''; unit.hidden = !v.unit; }
+      if (q('[data-ca-size-label]')) q('[data-ca-size-label]').textContent = v.size;
+      if (q('[data-ca-size-use]')) q('[data-ca-size-use]').textContent = v.use;
+      q('[data-ca-ship]').textContent = bulk ? 'Freight calculated at checkout' : 'Ships Australia-wide';
+      q('[data-ca-quote]').hidden = !bulk;
+      q('[data-ca-badge]').hidden = !(v.size === '20 L' && !pallet);
+      var atc = q('[data-ca-atc-button]');
+      atc.disabled = !v.available;
+      atc.textContent = v.available ? 'Add to Cart' : 'Sold Out';
+      if (v.img) {
+        main.src = v.img;
+        main.alt = main.alt.replace(/\S+ L$|[\d,]+ L$/, v.size);
+        if (packThumb) { packThumb.setAttribute('data-ca-thumb', v.img); packThumb.querySelector('img').src = v.img; setPressed(thumbs, packThumb); }
+      }
+      try { history.replaceState({}, '', v.url); } catch (err) {}
+    };
+
+    sizes.forEach(function (btn) {
+      btn.addEventListener('click', function () { select(byId(btn.getAttribute('data-ca-size'))); });
+    });
+    packs.forEach(function (btn) {
+      btn.addEventListener('click', function () { select(byId(btn.getAttribute('data-ca-pack'))); });
     });
 
     thumbs.forEach(function (t) {

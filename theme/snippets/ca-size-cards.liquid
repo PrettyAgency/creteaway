@@ -22,8 +22,10 @@
       if product != blank
         for v in product.variants
           if v.option1 == size or v.title == size
-            assign variant = v
-            break
+            unless v.option2 contains 'Pallet'
+              assign variant = v
+              break
+            endunless
           endif
         endfor
       endif
@@ -55,6 +57,21 @@
           {%- if variant != blank -%}{{ variant.price | money_without_trailing_zeros }}{%- else -%}[PRICE]{%- endif %}
           <span style="font-family: Inter, sans-serif; font-weight: 400; font-size: 13px; text-transform: none; color: #3A4048">inc. GST{% if freight %} + freight{% endif %}</span>
         </p>
+        {%- comment -%} Pallet prices: other variants of this size, e.g. "20 L / Pallet of 16" {%- endcomment -%}
+        {%- if product != blank and variant != blank -%}
+          {%- capture pallets -%}
+            {%- for v in product.variants -%}
+              {%- if v.option1 == size and v.id != variant.id and v.option2 contains 'Pallet' -%}
+                {%- assign n = v.option2 | remove: 'Pallet of ' | plus: 0 -%}
+                {%- if n > 0 -%}{%- assign unit = v.price | divided_by: n -%}<a href="{{ v.url }}" style="color: inherit"><strong style="color: #15171A">{{ unit | money_without_trailing_zeros }} ea</strong> ({{ n }})</a>|{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endcapture -%}
+          {%- assign pallets = pallets | strip | split: '|' -%}
+          {%- if pallets.size > 0 -%}
+            <p style="margin: -8px 0 14px; font-size: 13px; color: #3A4048">By the pallet: {{ pallets | join: ' or ' }}</p>
+          {%- endif -%}
+        {%- endif -%}
         {%- if variant != blank -%}
           {%- form 'product', product, data-ca-atc: '', style: 'margin-top: auto' -%}
             <input type="hidden" name="id" value="{{ variant.id }}">
